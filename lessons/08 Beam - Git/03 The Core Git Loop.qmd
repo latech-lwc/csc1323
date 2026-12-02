@@ -1,0 +1,165 @@
+---
+title: The Core Git Loop
+---
+
+Most of the time you spend using Git follows one simple loop: **edit → check status → stage → commit**. In this lesson, we will cover the commands in that loop, how to look at a project's history, how to write a useful commit message, and how to keep files out of a repository that don't belong there.
+
+## Starting a Repository
+
+There are two ways to get a repository onto your computer. You can turn an existing folder into a new repository with `git init`, or you can **clone** a repository that already exists on GitHub. In a team project, cloning is far more common.
+
+```bash
+# Option 1: turn an existing folder into a repository
+cd my-project
+git init
+
+# Option 2: copy a repository that already exists on GitHub
+git clone https://github.com/owner/repo-name.git
+cd repo-name
+```
+
+## Saving Your Work
+
+Once you have edited some files, you save a snapshot of your work in two steps. First, you **stage** the changes you want to include with `git add`. Then, you **commit** them with a message that describes what changed.
+
+```bash
+git status                    # what changed? what is staged?
+git diff                      # line-by-line changes you have NOT staged
+git add src/Main.java         # stage one file
+git add .                     # stage everything in this folder (check status first!)
+git diff --staged             # what WILL go into the commit
+git commit -m "Add input validation to login form"
+```
+
+The `git status` command is the most important command in Git. It tells you which files have changed, which changes are staged, and often what to type next. Run it before and after every other Git command.
+
+## Looking at History
+
+Each commit has a unique ID (a long string of letters and numbers; the first seven characters are usually enough to identify it). These commands let you look back through the history:
+
+```bash
+git log --oneline --graph --all   # compact picture of every branch
+git show <commit-id>              # what one commit changed
+```
+
+## Writing Good Commit Messages
+
+A commit message tells your teammates (and you, later in the term) **what changed and why**. Good messages follow a few rules:
+
+- Write a short summary in the imperative mood, under about 50 characters: *Add*, *Fix*, *Remove*, not *Added* or *Fixing*.
+- Make one logical change per commit. If your message needs the word "and," consider making two commits.
+- Commit small and often. Several commits in one work session is normal.
+
+|Good  |Bad    |
+|:---  |:--------- |
+| `Fix off-by-one error in score loop` | `fixed stuff` |
+| `Add unit tests for Parser.readLine` | `asdf` |
+| `Remove unused DatabaseHelper class` | `final version FINAL (2)` |
+
+## Keeping Files Out: `.gitignore`
+
+Some files should never be tracked: compiled files, downloaded dependencies, editor settings, and especially secrets. A file named `.gitignore` in the top folder of the repository lists the files Git should ignore. Add one in your very first commit. Typical entries look like this:
+
+```gitignore
+# build output and compiled files
+*.class
+build/
+__pycache__/
+
+# dependencies (re-installed, not shared)
+node_modules/
+
+# editor and OS clutter
+.vscode/
+.idea/
+.DS_Store
+
+# secrets: NEVER commit these
+.env
+```
+
+GitHub keeps ready-made `.gitignore` templates for many languages at [github/gitignore](https://github.com/github/gitignore).
+
+::: {.callout-warning}
+**Never commit passwords, API keys, or tokens.** Once something is pushed to GitHub, assume it is public.
+:::
+
+## Summary
+
+The following table summarizes the commands discussed above:
+
+|Command  |Purpose    |
+|:---  |:--------- |
+| `git init` | Turn a folder into a new repository |
+| `git clone <url>` | Copy a repository from GitHub to your computer |
+| `git status` | Show what changed and what is staged |
+| `git diff` / `git diff --staged` | Show unstaged / staged line changes |
+| `git add <file>` | Stage changes for the next commit |
+| `git commit -m "message"` | Save a snapshot of the staged changes |
+| `git log --oneline --graph --all` | Show a compact picture of the history |
+
+
+## Knowledge Check
+
+**1.** Which command shows which files have changed and which changes are staged?
+
+- A) `git log`
+- B) `git status`
+- C) `git commit`
+- D) `git show`
+
+::: {.callout-note collapse="true" title="Answer"}
+**B) `git status`.** Run it before and after every other Git command.
+:::
+
+---
+
+**2.** Which of the following is the best commit message?
+
+- A) `fixed stuff`
+- B) `Changes`
+- C) `Fix off-by-one error in score loop`
+- D) `final version FINAL (2)`
+
+::: {.callout-note collapse="true" title="Answer"}
+**C) `Fix off-by-one error in score loop`.** It is short, written in the imperative mood, and says exactly what changed.
+:::
+
+---
+
+**3.** What is the difference between `git diff` and `git diff --staged`?
+
+- A) There is no difference
+- B) `git diff` shows unstaged changes; `git diff --staged` shows the changes that will go into the next commit
+- C) `git diff` shows the changes on GitHub; `git diff --staged` shows local changes
+- D) `git diff --staged` deletes staged changes
+
+::: {.callout-note collapse="true" title="Answer"}
+**B) `git diff` shows unstaged changes; `git diff --staged` shows the changes that will go into the next commit.** Checking `git diff --staged` before you commit helps you catch mistakes.
+:::
+
+---
+
+**4.** What is the purpose of a `.gitignore` file?
+
+- A) It lists files that Git should not track
+- B) It lists teammates who cannot see the repository
+- C) It deletes old commits
+- D) It hides the repository on GitHub
+
+::: {.callout-note collapse="true" title="Answer"}
+**A) It lists files that Git should not track.** Typical entries are compiled files, dependencies, editor settings, and secrets.
+:::
+
+---
+
+**5.** You accidentally pushed a file containing an API key. What should you assume?
+
+- A) Nobody will notice because it is in an old commit
+- B) The key is now public and must be revoked or changed
+- C) Deleting the file in the next commit removes it completely
+- D) GitHub automatically hides it
+
+::: {.callout-note collapse="true" title="Answer"}
+**B) The key is now public and must be revoked or changed.** The key remains in the repository's history even if you delete the file later.
+:::

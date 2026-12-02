@@ -1,0 +1,133 @@
+---
+title: Branching and Merging
+---
+
+So far, all of your commits have gone onto a single line of history. In a team, that quickly becomes a problem: half-finished work from one person can break the program for everyone else. In this lesson, we will cover **branches**, which let you work on a feature without disturbing the shared code, and **merging**, which brings that work back together. We will also cover what to do when Git can't merge changes on its own.
+
+## Branches
+
+A **branch** is a separate line of work. Behind the scenes, it is just a movable label that points at the latest commit on that line. The shared, working version of a project lives on the branch named `main`. Creating a new branch is instant and free, so you should make one for every task.
+
+```bash
+git branch                        # list branches; * marks the one you're on
+git switch -c feature/login-form  # create a new branch AND move to it
+git switch main                   # move back to main
+git merge feature/login-form      # bring that branch's commits into the current branch
+git branch -d feature/login-form  # delete a branch once it is merged
+```
+
+Notice that `git merge` brings commits from the branch you name into the branch you are **currently on**. In the term project, you will rarely run `git merge` into `main` yourself. Instead, merging into `main` happens on GitHub through a pull request, which we will cover in the next lesson.
+
+## Merge Conflicts
+
+Most of the time, Git merges branches automatically. A **merge conflict** happens when you and a teammate changed the **same lines** of the same file. Git can't decide which version is correct, so it marks the spot in the file and waits for you to choose. Conflicts are a normal part of teamwork. They are not an error, and nothing is lost.
+
+Git marks the conflicting area inside the file like this:
+
+```text
+<<<<<<< HEAD
+int maxPlayers = 4;
+=======
+int maxPlayers = 6;
+>>>>>>> feature/more-players
+```
+
+The top half (after `<<<<<<< HEAD`) is the version on your current branch. The bottom half (before `>>>>>>>`) is the incoming version from the other branch. To resolve the conflict:
+
+1. Run `git status` to see which files are conflicted.
+2. Open each file and decide on the correct result. You can keep one side, the other side, or a mix of both.
+3. Delete all three marker lines (`<<<<<<<`, `=======`, and `>>>>>>>`).
+4. Make sure the code compiles and the tests pass.
+5. Stage and commit the result: `git add <file>`, then `git commit`.
+
+::: {.callout-tip}
+Not sure which version is right? Ask the teammate who wrote the other side. If you get stuck partway through, `git merge --abort` returns your files to where they were before the merge.
+:::
+
+## Avoiding Conflicts
+
+You can't avoid conflicts completely, but a few habits make them rare and small:
+
+- Pull the latest `main` often, at least at the start of every work session.
+- Keep branches small and short-lived: days, not weeks.
+- Don't reformat or rename things in files you aren't otherwise working on.
+- Tell your team when you are about to edit a file that everyone touches.
+
+## Summary
+
+The following table summarizes the commands discussed above:
+
+|Command  |Purpose    |
+|:---  |:--------- |
+| `git branch` | List branches |
+| `git switch -c <branch>` | Create a new branch and move to it |
+| `git switch <branch>` | Move to an existing branch |
+| `git merge <branch>` | Bring another branch's commits into the current branch |
+| `git merge --abort` | Cancel a merge that has conflicts |
+| `git branch -d <branch>` | Delete a merged branch |
+
+
+## Knowledge Check
+
+**1.** What does `git switch -c feature/scoreboard` do?
+
+- A) Deletes the branch `feature/scoreboard`
+- B) Creates a new branch named `feature/scoreboard` and moves to it
+- C) Merges `feature/scoreboard` into `main`
+- D) Lists all branches
+
+::: {.callout-note collapse="true" title="Answer"}
+**B) Creates a new branch named `feature/scoreboard` and moves to it.** Without `-c`, `git switch` moves to a branch that already exists.
+:::
+
+---
+
+**2.** When does a merge conflict occur?
+
+- A) Every time you merge two branches
+- B) When two branches changed the same lines of the same file
+- C) When a branch has more than ten commits
+- D) When you forget to run `git status`
+
+::: {.callout-note collapse="true" title="Answer"}
+**B) When two branches changed the same lines of the same file.** If the changes are in different places, Git merges them automatically.
+:::
+
+---
+
+**3.** When resolving a conflict, what must you remove from the file before committing?
+
+- A) The entire file
+- B) Every line that changed
+- C) The marker lines `<<<<<<<`, `=======`, and `>>>>>>>`
+- D) Nothing; Git removes them automatically
+
+::: {.callout-note collapse="true" title="Answer"}
+**C) The marker lines `<<<<<<<`, `=======`, and `>>>>>>>`.** Leaving them in will break your code.
+:::
+
+---
+
+**4.** You are in the middle of a merge with conflicts and want to start over. Which command should you use?
+
+- A) `git merge --abort`
+- B) `git branch -d main`
+- C) `git commit`
+- D) `git clone`
+
+::: {.callout-note collapse="true" title="Answer"}
+**A) `git merge --abort`.** It returns your files to where they were before the merge.
+:::
+
+---
+
+**5.** Which habit helps the most to avoid large merge conflicts?
+
+- A) Keeping one branch open for the whole term
+- B) Pulling the latest `main` often and keeping branches short-lived
+- C) Reformatting every file before you commit
+- D) Never using branches
+
+::: {.callout-note collapse="true" title="Answer"}
+**B) Pulling the latest `main` often and keeping branches short-lived.** The longer a branch lives, the further it drifts from `main`.
+:::

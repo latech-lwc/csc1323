@@ -1,3 +1,27 @@
 ---
-title: "Beam - Git"
+title: "Beam - Git for Beginners"
 ---
+
+Every professional software team uses version control, and Git is by far the most common tool for it. In this beam, you will learn how Git tracks the history of a project and how GitHub lets a team share and review its work. You will also learn the workflow your team will follow for the term project.
+
+Work through the lessons in order. The activity at the end walks you from a solo practice repository to your team's first real pull request.
+
+## Contents
+
+1. [Introduction to Git and GitHub](01 Introduction to Git and GitHub.qmd)
+
+2. [Setting Up Git](02 Setting Up Git.qmd)
+
+3. [The Core Git Loop](03 The Core Git Loop.qmd)
+
+4. [Branching and Merging](04 Branching and Merging.qmd)
+
+5. [Working with GitHub](05 Working with GitHub.qmd)
+
+6. [The Term Project Workflow](06 The Term Project Workflow.qmd)
+
+7. [Fixing Mistakes](07 Fixing Mistakes.qmd)
+
+8. [Activity - Git Practice](08 Activity - Git Practice.qmd)
+
+9. [Wrapping Up Git](09 Wrapping Up Git.qmd)

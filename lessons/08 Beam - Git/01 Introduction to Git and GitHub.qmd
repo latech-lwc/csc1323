@@ -1,0 +1,120 @@
+---
+title: Introduction to Git and GitHub
+---
+
+As your programs grow, so does the risk of breaking something that used to work, or of losing a day's work to a bad edit. When several people work on the same code, a new problem appears: how do you combine everyone's changes without overwriting each other? In this lesson, we will introduce **Git** and **GitHub**, the tools that solve both problems, and the vocabulary you will need for the rest of this beam.
+
+## Git and GitHub
+
+**Git** is a **version control system**: a program that runs on your own computer and saves snapshots of your project over time. With those snapshots, you can go back to an earlier version, compare versions, and work on several features in parallel. Git works offline. It stores the entire history of a project in a hidden `.git` folder inside the project folder.
+
+**GitHub** is a website that hosts Git repositories online. It adds tools that teams need on top of Git: pull requests, code review, issues, and project boards.
+
+Git and GitHub are not the same thing. You will use Git for every change you make, and GitHub whenever you share your work with your team.
+
+## Where Your Work Lives
+
+At any moment, your work can be in one of four places. Changes move from left to right with three commands: `add`, `commit`, and `push`.
+
+```{mermaid}
+flowchart LR
+  subgraph computer["On your computer"]
+    W["<b>Working files</b><br/>the files you edit"] -- "git add" --> S["<b>Staging area</b><br/>changes picked for<br/>the next commit"]
+    S -- "git commit" --> L["<b>Local repository</b><br/>your commits, saved<br/>in the .git folder"]
+  end
+  L -- "git push" --> G["<b>GitHub (origin)</b><br/>the shared copy<br/>your team sees"]
+  G -. "git pull<br/>(git clone the first time)" .-> W
+```
+
+- The **working files** are the files you edit in your editor.
+- The **staging area** holds the changes you have picked for your next commit.
+- The **local repository** holds your commits, saved in the `.git` folder.
+- **GitHub** holds the shared copy of the repository that your whole team sees.
+
+Teammates' work flows the other way: `git pull` brings their new commits from GitHub down to your computer.
+
+::: {.callout-important}
+A change is only safe from a lost or broken laptop once it reaches GitHub. Only commits get pushed, so work that is merely saved in your editor, or staged, is still only on your computer.
+:::
+
+## Summary
+
+The following table summarizes the vocabulary introduced above:
+
+|Term  |Meaning    |
+|:---  |:--------- |
+| Repository (repo) | A project folder whose history Git tracks |
+| Commit | A saved snapshot of the project, with a message saying what changed |
+| Staging area | The list of changes you have picked for your next commit |
+| Branch | A separate line of work; `main` is the shared, working version |
+| Remote / `origin` | The copy of the repository on GitHub |
+| Clone | Download a repository from GitHub to your computer, with its full history |
+| Push / Pull | Send your commits to GitHub / bring teammates' commits down to you |
+| Pull request (PR) | A request to merge your branch into `main`, where teammates review it |
+| Merge conflict | Two people changed the same lines; Git asks you to choose the result |
+
+
+## Knowledge Check
+
+**1.** Where does Git store the history of a repository on your computer?
+
+- A) On GitHub's servers
+- B) In a hidden `.git` folder inside the project
+- C) In the staging area
+- D) In your editor's settings
+
+::: {.callout-note collapse="true" title="Answer"}
+**B) In a hidden `.git` folder inside the project.** Git runs entirely on your computer; GitHub only holds a copy once you push.
+:::
+
+---
+
+**2.** Which statement best describes the difference between Git and GitHub?
+
+- A) They are two names for the same program
+- B) Git is a version control program on your computer; GitHub is a website that hosts Git repositories
+- C) GitHub works offline, but Git needs the internet
+- D) Git is only used for Python projects
+
+::: {.callout-note collapse="true" title="Answer"}
+**B) Git is a version control program on your computer; GitHub is a website that hosts Git repositories.** GitHub adds team tools such as pull requests and issues on top of Git.
+:::
+
+---
+
+**3.** Which command moves changes from your working files into the staging area?
+
+- A) `git commit`
+- B) `git push`
+- C) `git add`
+- D) `git pull`
+
+::: {.callout-note collapse="true" title="Answer"}
+**C) `git add`.** `git commit` then saves the staged changes as a snapshot, and `git push` sends commits to GitHub.
+:::
+
+---
+
+**4.** You committed your work but did not push it, and then your laptop stopped working. Can your teammates see your commits on GitHub?
+
+- A) Yes, commits are uploaded automatically
+- B) Yes, but only if you staged the files first
+- C) No, commits reach GitHub only when you push them
+- D) No, because commits are never shared
+
+::: {.callout-note collapse="true" title="Answer"}
+**C) No, commits reach GitHub only when you push them.** Until you run `git push`, your commits exist only in the local repository.
+:::
+
+---
+
+**5.** What is a merge conflict?
+
+- A) An error that means your repository is corrupted
+- B) Two people changed the same lines of a file, and Git needs a person to choose the result
+- C) Two people are using the same GitHub username
+- D) A branch that has been deleted
+
+::: {.callout-note collapse="true" title="Answer"}
+**B) Two people changed the same lines of a file, and Git needs a person to choose the result.** Conflicts are a normal part of teamwork, and no work is lost.
+:::

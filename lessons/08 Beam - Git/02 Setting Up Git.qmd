@@ -1,0 +1,152 @@
+---
+title: Setting Up Git
+---
+
+Before you can use Git, you need to install it, tell it who you are, and connect your computer to your GitHub account. You only need to do this once per computer, and it takes about 30 minutes. In this lesson, we will walk through each step. Check that each step works before moving on to the next one.
+
+## Installing Git
+
+How you install Git depends on your operating system:
+
+- **Windows:** install Git for Windows from [git-scm.com](https://git-scm.com/downloads). It includes **Git Bash**, the terminal these lessons assume.
+- **macOS:** run `xcode-select --install`, or `brew install git` if you use Homebrew.
+- **Linux:** run `sudo apt install git` (Debian/Ubuntu), or use your distribution's package manager.
+
+To check that Git installed correctly, open a terminal and type:
+
+```bash
+git --version
+```
+
+If Git prints a version number, you are ready for the next step.
+
+## Telling Git Who You Are
+
+Git labels every commit with a name and an email address. Use the **same email address as your GitHub account**; otherwise, GitHub won't link your commits to you.
+
+```bash
+git config --global user.name "Your Name"
+git config --global user.email "you@school.edu"
+git config --global init.defaultBranch main
+git config --global pull.rebase false
+```
+
+The `--global` option applies these settings to every repository on this computer. The last two lines name the first branch of every new repository `main` and set how `git pull` combines changes.
+
+Optionally, you can make VS Code the editor Git opens when it needs you to type a message:
+
+```bash
+git config --global core.editor "code --wait"
+```
+
+## Creating a GitHub Account
+
+Sign up at [github.com](https://github.com). Choose a username you would be happy to show a future employer, since your GitHub profile often becomes part of a résumé. Students can also apply for free extras through [GitHub Education](https://education.github.com).
+
+## Connecting Your Computer to GitHub
+
+GitHub does not accept your account password on the command line. Instead, choose **one** of the following options.
+
+### Option A: The GitHub CLI (easiest)
+
+Install the [GitHub CLI](https://cli.github.com), and then run:
+
+```bash
+gh auth login
+```
+
+Choose **GitHub.com**, then **HTTPS**, and log in through your browser when prompted.
+
+### Option B: An SSH key
+
+An **SSH key** is a pair of files: a private key that stays on your computer and a public key that you give to GitHub. Create a key pair, then paste the **public** key into GitHub under **Settings → SSH and GPG keys**:
+
+```bash
+ssh-keygen -t ed25519 -C "you@school.edu"
+cat ~/.ssh/id_ed25519.pub     # copy this whole line into GitHub
+ssh -T git@github.com         # should greet you by username
+```
+
+If you use SSH, copy the **SSH** URL of a repository (it starts with `git@github.com:`) when you clone it.
+
+::: {.callout-warning}
+Never share or upload your private key (the file **without** `.pub` at the end). Anyone who has it can act as you on GitHub.
+:::
+
+## Summary
+
+The following table summarizes the setup steps discussed above:
+
+|Step  |Command or Action    |
+|:---  |:--------- |
+| Install Git | Git for Windows, `xcode-select --install`, or `sudo apt install git` |
+| Check the install | `git --version` |
+| Set your identity | `git config --global user.name` and `user.email` |
+| Create an account | Sign up at github.com |
+| Connect to GitHub | `gh auth login` or an SSH key |
+
+
+## Knowledge Check
+
+**1.** Why should the email address in your Git configuration match your GitHub account?
+
+- A) Git won't run without it
+- B) So that GitHub links your commits to your account
+- C) So that GitHub can email you every commit
+- D) It doesn't matter which email you use
+
+::: {.callout-note collapse="true" title="Answer"}
+**B) So that GitHub links your commits to your account.** With a different email, your commits won't show up as yours.
+:::
+
+---
+
+**2.** What does the `--global` option in `git config --global user.name "Your Name"` do?
+
+- A) Publishes your name on GitHub
+- B) Applies the setting to every repository on this computer
+- C) Applies the setting to every computer you use
+- D) Makes the repository public
+
+::: {.callout-note collapse="true" title="Answer"}
+**B) Applies the setting to every repository on this computer.** You need to run it again on each new computer.
+:::
+
+---
+
+**3.** Which command checks whether Git is installed?
+
+- A) `git check`
+- B) `git --version`
+- C) `git install`
+- D) `git status --all`
+
+::: {.callout-note collapse="true" title="Answer"}
+**B) `git --version`.** If Git is installed, it prints its version number.
+:::
+
+---
+
+**4.** You try to push and Git asks for your password. What should you do?
+
+- A) Type your GitHub account password
+- B) Set up `gh auth login` or an SSH key, because GitHub doesn't accept account passwords on the command line
+- C) Make the repository public
+- D) Reinstall Git
+
+::: {.callout-note collapse="true" title="Answer"}
+**B) Set up `gh auth login` or an SSH key, because GitHub doesn't accept account passwords on the command line.** Either option lets your computer log in to GitHub securely.
+:::
+
+---
+
+**5.** When setting up an SSH key, which file do you paste into GitHub?
+
+- A) `id_ed25519`
+- B) `id_ed25519.pub`
+- C) `.gitconfig`
+- D) `.gitignore`
+
+::: {.callout-note collapse="true" title="Answer"}
+**B) `id_ed25519.pub`.** The `.pub` file is the public key. The file without `.pub` is the private key, which never leaves your computer.
+:::

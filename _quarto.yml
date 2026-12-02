@@ -78,6 +78,16 @@ website:
             href: "lessons/07 Beam - Artificial Intelligence/index.qmd"
           - section: "08 Beam - Git"
             href: "lessons/08 Beam - Git/index.qmd"
+            contents:
+              - "lessons/08 Beam - Git/01 Introduction to Git and GitHub.qmd"
+              - "lessons/08 Beam - Git/02 Setting Up Git.qmd"
+              - "lessons/08 Beam - Git/03 The Core Git Loop.qmd"
+              - "lessons/08 Beam - Git/04 Branching and Merging.qmd"
+              - "lessons/08 Beam - Git/05 Working with GitHub.qmd"
+              - "lessons/08 Beam - Git/06 The Term Project Workflow.qmd"
+              - "lessons/08 Beam - Git/07 Fixing Mistakes.qmd"
+              - "lessons/08 Beam - Git/08 Activity - Git Practice.qmd"
+              - "lessons/08 Beam - Git/09 Wrapping Up Git.qmd"
 
       - section: "Activities"
         href: "activities/index.qmd"
