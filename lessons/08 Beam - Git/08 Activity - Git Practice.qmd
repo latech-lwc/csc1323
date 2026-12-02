@@ -1,0 +1,33 @@
+---
+title: "Activity - Git Practice"
+---
+
+In this activity, you will practice everything from this beam, starting with games that show what Git is doing and ending with your team's first real pull request. Work through the parts in order; each one builds on the last.
+
+## Part A: Build the Mental Model
+
+Two free games draw the commit graph as you work, so you can see what each command does:
+
+- [ ] Play [Oh My Git!](https://ohmygit.org), a free download for Windows, macOS, and Linux. Finish the early chapters through branching and merging, and then the chapter on remotes. Watch how the graph changes as you play each card.
+- [ ] Complete the *Introduction Sequence* on [Learn Git Branching](https://learngitbranching.js.org), which runs in the browser. Use it instead if Oh My Git! won't run on your computer.
+
+## Part B: Solo Practice (about 45 minutes)
+
+- [ ] Create a new repository called `git-practice` on GitHub, and clone it to your computer.
+- [ ] Add a `.gitignore` and a short program, and make at least five small commits with good messages.
+- [ ] Create a branch, make two commits on it, and merge it back into `main`.
+- [ ] Push everything, and check that the history on GitHub matches the output of `git log --oneline --graph`.
+
+## Part C: Cause a Conflict on Purpose (in pairs)
+
+- [ ] Partner A adds Partner B as a collaborator on `git-practice`.
+- [ ] Both partners branch from the same `main` and change the **same line** of the same file in different ways.
+- [ ] Each partner opens a pull request. Merge the first one, and then resolve the conflict in the second one and merge it.
+- [ ] Review each other's pull request, leaving at least one comment before approving.
+
+## Part D: Team Setup (first week of the term project)
+
+- [ ] Create the team repository with branch protection on `main` (see [The Term Project Workflow](06 The Term Project Workflow.qmd)).
+- [ ] Create one issue per teammate: *Add (your name) to README*.
+- [ ] Each teammate completes the full cycle: branch → commit → push → pull request → review → merge.
+- [ ] Create the first real issues for the project, and put them on a Project board.

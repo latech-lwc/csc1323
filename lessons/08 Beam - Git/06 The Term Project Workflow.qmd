@@ -1,0 +1,154 @@
+---
+title: The Term Project Workflow
+---
+
+You now know all the pieces: commits, branches, pushing, pull requests, and reviews. In this lesson, we will put them together into the workflow your team will follow for the term project. The central rule is simple: every change reaches `main` through a branch and a reviewed pull request, and nobody commits directly to `main`. This keeps `main` working at all times, and it gives each teammate a visible record of their contributions.
+
+## The Feature Branch Cycle
+
+Every task in the project follows the same cycle:
+
+```{mermaid}
+flowchart LR
+  A["Pick an issue<br/><i>assign yourself</i>"] --> B["Branch from main<br/><i>feature/12-name</i>"]
+  B --> C["Commit and push<br/><i>small commits, often</i>"]
+  C --> D["Open a PR<br/><i>with Closes #12</i>"]
+  D --> E{"Teammate<br/>approves?"}
+  E -- "no: fix, commit,<br/>push again" --> C
+  E -- yes --> F["<b>Merge into main</b><br/><i>author merges it</i>"]
+  F --> G["Update main<br/><i>pull, delete branch</i>"]
+  G -. "next issue" .-> A
+```
+
+If the reviewer requests changes, you keep working on the same branch. The pull request updates with each push until it is approved.
+
+## Team Rules
+
+1. **`main` always works.** It compiles, and its tests pass.
+2. **One issue → one branch → one pull request.** Name branches `feature/<issue#>-short-name`, `fix/<issue#>-short-name`, or `docs/short-name`.
+3. **Every pull request needs one approving review** from a teammate before it is merged. The author merges after approval.
+4. **Commit under your own account**, from your own computer. Your commit history is how your contributions show.
+5. **Delete the branch** after merging. GitHub offers a button for this.
+
+## Setting Up the Team Repository
+
+One person on the team does this once:
+
+1. Create the repository on GitHub with a README and a `.gitignore` for your language.
+2. Add teammates under **Settings → Collaborators**.
+3. Protect `main`: under **Settings → Rules** (or **Branches**), add a rule that requires a pull request with one approval before merging.
+4. Everyone else runs `git clone <repo-url>`.
+
+::: {.callout-note}
+On a free GitHub account, the rule that protects `main` may only be available for public repositories. If your private repository won't let you add it, ask your instructor. In the meantime, follow the rule as a team agreement.
+:::
+
+## Your Routine for Each Task
+
+Here is the full sequence of commands for one task, using issue #12 as an example:
+
+```bash
+git switch main
+git pull                                   # start from the newest main
+git switch -c feature/12-login-form        # branch for issue #12
+# ...edit, test...
+git add -A
+git commit -m "Add login form layout"      # repeat: small commits
+git push -u origin feature/12-login-form
+# open a PR on GitHub with "Closes #12" in the description
+# respond to review: commit + push again on the same branch
+# after approval: merge on GitHub, delete the branch
+git switch main
+git pull                                   # pick up your merged work
+```
+
+If `main` changed while your pull request was open, update your branch with `git switch feature/12-login-form`, and then `git merge main`. Resolve any conflicts on **your** branch, not on `main`.
+
+## A Weekly Rhythm
+
+A steady rhythm keeps the project moving and keeps conflicts small:
+
+- **Start of the week:** go through the open issues together; everyone takes one or two.
+- **During the week:** push at least once per work session, even unfinished work on your branch, so that it is backed up.
+- **Before each team meeting:** review any open pull requests that are waiting on you.
+- **End of the week:** no pull request sits open for more than two days.
+
+## Summary
+
+The following table summarizes the workflow discussed above:
+
+|Step  |What to Do    |
+|:---  |:--------- |
+| Start a task | Assign yourself an issue, `git switch main`, `git pull` |
+| Branch | `git switch -c feature/<issue#>-short-name` |
+| Work | Small commits, pushed at least once per session |
+| Propose | Open a pull request with `Closes #<issue#>` |
+| Review | A teammate approves, or requests changes |
+| Merge | The author merges on GitHub and deletes the branch |
+| Finish | `git switch main`, `git pull` |
+
+
+## Knowledge Check
+
+**1.** In the term project, how does a change reach `main`?
+
+- A) By committing directly to `main`
+- B) Through a branch and a reviewed pull request
+- C) By emailing the code to a teammate
+- D) By pushing with `--force`
+
+::: {.callout-note collapse="true" title="Answer"}
+**B) Through a branch and a reviewed pull request.** Nobody commits directly to `main`.
+:::
+
+---
+
+**2.** You are fixing the bug described in issue #7. Which branch name follows the team rules?
+
+- A) `my-branch`
+- B) `main`
+- C) `fix/7-crash-on-empty-input`
+- D) `issue`
+
+::: {.callout-note collapse="true" title="Answer"}
+**C) `fix/7-crash-on-empty-input`.** The name says what kind of change it is, which issue it belongs to, and what it does.
+:::
+
+---
+
+**3.** What should you run before starting a new task?
+
+- A) `git switch main`, then `git pull`
+- B) `git merge --abort`
+- C) `git init`
+- D) `git push --force`
+
+::: {.callout-note collapse="true" title="Answer"}
+**A) `git switch main`, then `git pull`.** Branching from the newest `main` keeps your branch up to date and reduces conflicts.
+:::
+
+---
+
+**4.** `main` changed while your pull request was open, and now your branch conflicts with it. What do you do?
+
+- A) Merge your branch into `main` and fix the conflicts there
+- B) On your branch, run `git merge main` and resolve the conflicts there
+- C) Delete `main`
+- D) Close the pull request without merging
+
+::: {.callout-note collapse="true" title="Answer"}
+**B) On your branch, run `git merge main` and resolve the conflicts there.** Conflicts are always resolved on your branch, so `main` keeps working.
+:::
+
+---
+
+**5.** According to the team rules, who merges a pull request after it is approved?
+
+- A) The instructor
+- B) The reviewer
+- C) The author of the pull request
+- D) Nobody; GitHub merges it automatically
+
+::: {.callout-note collapse="true" title="Answer"}
+**C) The author of the pull request.** The author merges after receiving an approving review, and then deletes the branch.
+:::

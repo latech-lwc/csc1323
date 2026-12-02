@@ -1,0 +1,128 @@
+---
+title: Working with GitHub
+---
+
+Up to now, everything you have done has stayed on your own computer. GitHub is where your work meets your teammates' work. In this lesson, we will cover how to send commits to GitHub and get them back, how to propose changes with a **pull request**, how to review a teammate's code, and how to use **issues** to keep track of the work.
+
+## Pushing and Pulling
+
+The copy of your repository on GitHub is called a **remote**, and its default name is `origin`. You send commits to it with `git push` and bring your teammates' commits down with `git pull`.
+
+```bash
+git remote -v                          # shows where "origin" points
+git push -u origin feature/login-form  # first push of a new branch
+git push                               # later pushes on the same branch
+git pull                               # fetch + merge teammates' new commits
+git fetch                              # download new commits but don't merge yet
+```
+
+The `-u` option on the first push links your local branch to the branch on GitHub. After that, a plain `git push` or `git pull` knows where to go.
+
+If a push is **rejected**, someone else pushed to that branch first. Run `git pull`, resolve any conflicts, and then push again.
+
+## Pull Requests
+
+A **pull request (PR)** is a request to merge your branch into `main`. It gives your teammates a place to review your changes and discuss them before they become part of the shared code. To open one, push your branch, and then click **Compare & pull request** on the repository's GitHub page. Alternatively, you can run `gh pr create` in the terminal.
+
+A good pull request has:
+
+- A clear title, such as *Add login form with input validation*.
+- A short description: what changed, why, and how to test it.
+- A link to its issue. Writing `Closes #12` in the description closes issue 12 automatically when the PR is merged.
+- A small size. A few hundred changed lines gets a careful review; 2,000 lines gets skimmed.
+
+You can keep pushing commits to your branch after opening the PR. The pull request updates automatically.
+
+## Reviewing a Teammate's Pull Request
+
+To review a pull request, open its **Files changed** tab, click a line to leave a comment, and finish with **Review changes**. Then choose **Approve**, **Comment**, or **Request changes**. A helpful review follows a few guidelines:
+
+- Check that the code does what the PR says. If you can, pull the branch and run it.
+- Ask questions rather than give orders: *"Could this loop go past the end of the array?"*
+- Point out what is good, too.
+- Review promptly. A pull request that waits three days blocks your teammate.
+
+## Issues
+
+An **issue** is GitHub's way of tracking a task, bug, or idea. Each issue has a number, a short title, a description, and an **assignee** (the person working on it). Number your branches and pull requests to match their issues. For example, issue #12 leads to the branch `feature/12-login-form`, and its pull request says `Closes #12`.
+
+A **Project** board, with columns such as *Todo*, *In progress*, and *Done*, gives the whole team a shared view of who is doing what.
+
+## Summary
+
+The following table summarizes the commands and features discussed above:
+
+|Command or Feature  |Purpose    |
+|:---  |:--------- |
+| `git push -u origin <branch>` | Send a new branch to GitHub for the first time |
+| `git push` | Send new commits to GitHub |
+| `git pull` | Download and merge teammates' new commits |
+| `git fetch` | Download new commits without merging them |
+| Pull request | Propose merging a branch into `main` and get it reviewed |
+| Issue | Track a task, bug, or idea |
+
+
+## Knowledge Check
+
+**1.** Your `git push` is rejected. What should you do first?
+
+- A) Delete your branch and start over
+- B) Run `git pull`, resolve any conflicts, and push again
+- C) Make the repository public
+- D) Run `git init`
+
+::: {.callout-note collapse="true" title="Answer"}
+**B) Run `git pull`, resolve any conflicts, and push again.** A rejected push means someone else pushed to the branch first.
+:::
+
+---
+
+**2.** What happens when a pull request whose description says `Closes #12` is merged?
+
+- A) Pull request #12 is deleted
+- B) Issue #12 is closed automatically
+- C) Branch #12 is created
+- D) Nothing; it is just a comment
+
+::: {.callout-note collapse="true" title="Answer"}
+**B) Issue #12 is closed automatically.** This links the code change to the task it completes.
+:::
+
+---
+
+**3.** A reviewer requests changes to your open pull request. What do you do?
+
+- A) Close the pull request and open a new one
+- B) Commit the fixes and push them to the same branch; the pull request updates automatically
+- C) Push the fixes directly to `main`
+- D) Ask the reviewer to make the changes
+
+::: {.callout-note collapse="true" title="Answer"}
+**B) Commit the fixes and push them to the same branch; the pull request updates automatically.** There is no need to open a new pull request.
+:::
+
+---
+
+**4.** What is the difference between `git fetch` and `git pull`?
+
+- A) There is no difference
+- B) `git fetch` downloads new commits without merging them; `git pull` downloads and merges them
+- C) `git fetch` uploads commits; `git pull` downloads them
+- D) `git pull` only works on `main`
+
+::: {.callout-note collapse="true" title="Answer"}
+**B) `git fetch` downloads new commits without merging them; `git pull` downloads and merges them.** `git pull` is a `git fetch` followed by a merge.
+:::
+
+---
+
+**5.** Which review comment is the most helpful?
+
+- A) "This is wrong."
+- B) "Could this loop go past the end of the array when the list is empty?"
+- C) "Rewrite all of this."
+- D) Approving without reading the code
+
+::: {.callout-note collapse="true" title="Answer"}
+**B) "Could this loop go past the end of the array when the list is empty?"** It points to a specific line and a specific case, and invites a discussion.
+:::

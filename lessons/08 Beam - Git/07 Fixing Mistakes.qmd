@@ -1,0 +1,113 @@
+---
+title: Fixing Mistakes
+---
+
+Everyone makes mistakes with Git: committing to the wrong branch, staging the wrong file, or pushing something that shouldn't have been pushed. The good news is that almost everything in Git can be undone, as long as you stop and read before typing more commands. In this lesson, we will cover the most common mistakes and how to fix each one.
+
+## Common Mistakes and Their Fixes
+
+Always run `git status` first. It tells you what state your repository is in, which determines the right fix.
+
+|Situation  |What to Run    |
+|:---  |:--------- |
+| I want to throw away my edits to a file (not staged) | `git restore <file>` (this deletes those edits for good) |
+| I staged a file by accident | `git restore --staged <file>` |
+| Typo in my last commit message, or I forgot a file (not pushed yet) | `git add <file>`, then `git commit --amend` |
+| Undo my last commit but keep the changes (not pushed yet) | `git reset --soft HEAD~1` |
+| Undo a commit that is already pushed | `git revert <commit-id>` (makes a new commit that reverses it) |
+| I committed to `main` instead of a branch (not pushed yet) | `git switch -c feature/x`, then `git switch main` and `git reset --hard origin/main` |
+| My push was rejected | `git pull`, fix any conflicts, then `git push` |
+| Git says "detached HEAD" | `git switch main` (or `git switch -c new-branch` to keep work done there) |
+| I'm in the middle of a merge and want out | `git merge --abort` |
+| I committed a password or API key | Revoke or change the secret **immediately**, then tell your team. Deleting the file does not remove it from the history. |
+
+Notice the difference between commits that have been pushed and those that haven't. Before you push, a commit exists only on your computer, so it is safe to change it. After you push, your teammates may already have it, so you should undo it with a **new** commit (`git revert`) rather than rewriting history.
+
+## Things to Never Do on Shared Branches
+
+::: {.callout-warning}
+- **Never `git push --force` to `main`** or to a teammate's branch; it erases their commits. On your *own* branch, use `git push --force-with-lease` only if you understand why you need it.
+- Don't run `git reset --hard` unless you are sure you want to lose uncommitted work.
+- Don't commit generated files, large binaries, or secrets.
+:::
+
+When you are stuck, **stop and ask** before trying random commands from the internet. Copy the full output of `git status` into your message so that the person helping you can see exactly what state your repository is in.
+
+## Summary
+
+The following table summarizes the most important undo commands discussed above:
+
+|Command  |Purpose    | Safe After Pushing? |
+|:---  |:--------- | :--- |
+| `git restore <file>` | Discard unstaged edits to a file | n/a |
+| `git restore --staged <file>` | Unstage a file | n/a |
+| `git commit --amend` | Fix the last commit | No |
+| `git reset --soft HEAD~1` | Undo the last commit, keep the changes | No |
+| `git revert <commit-id>` | Undo a commit with a new commit | Yes |
+| `git merge --abort` | Cancel a merge in progress | n/a |
+
+
+## Knowledge Check
+
+**1.** Which command safely undoes a commit that has already been pushed to a shared branch?
+
+- A) `git reset --hard HEAD~1`
+- B) `git revert <commit-id>`
+- C) `git commit --amend`
+- D) `git push --force`
+
+::: {.callout-note collapse="true" title="Answer"}
+**B) `git revert <commit-id>`.** It adds a new commit that reverses the old one, so your teammates' history is not rewritten.
+:::
+
+---
+
+**2.** You staged a file by accident. How do you unstage it without losing your edits?
+
+- A) `git restore <file>`
+- B) `git restore --staged <file>`
+- C) `git reset --hard`
+- D) `git branch -d <file>`
+
+::: {.callout-note collapse="true" title="Answer"}
+**B) `git restore --staged <file>`.** Your edits stay in the working files; they just aren't staged anymore. Option A would throw your edits away.
+:::
+
+---
+
+**3.** You forgot to include a file in your last commit, and you haven't pushed yet. What should you do?
+
+- A) `git add <file>`, then `git commit --amend`
+- B) `git revert HEAD`
+- C) Delete the repository and clone it again
+- D) `git push --force`
+
+::: {.callout-note collapse="true" title="Answer"}
+**A) `git add <file>`, then `git commit --amend`.** Amending is safe because the commit hasn't been shared yet.
+:::
+
+---
+
+**4.** Why should you never run `git push --force` on `main`?
+
+- A) It is slower than a normal push
+- B) It can erase commits that your teammates have pushed
+- C) It deletes your local repository
+- D) It only works on private repositories
+
+::: {.callout-note collapse="true" title="Answer"}
+**B) It can erase commits that your teammates have pushed.** A force push replaces the branch on GitHub with your version.
+:::
+
+---
+
+**5.** You discover that you pushed a commit containing a password. What is the most important first step?
+
+- A) Delete the file and commit again
+- B) Change or revoke the password immediately
+- C) Make the repository private
+- D) Run `git revert`
+
+::: {.callout-note collapse="true" title="Answer"}
+**B) Change or revoke the password immediately.** The password remains in the history even after you delete the file, so it must be treated as public.
+:::

@@ -1,0 +1,31 @@
+---
+title: Wrapping Up Git
+---
+
+In this beam, you learned how Git records the history of a project, how branches let you work without disturbing the shared code, and how GitHub lets a team review and combine its work through pull requests. You also learned the workflow your team will use for the term project, and how to recover when something goes wrong. Keep this page handy as a quick reference.
+
+## Command Reference
+
+|Command  |Purpose    |
+|:---  |:--------- |
+| `git status` | Show what changed and what is staged; run it constantly |
+| `git clone <url>` | Copy a GitHub repository to your computer |
+| `git add <file>` / `git add -A` | Stage one file / all changes |
+| `git commit -m "message"` | Save a snapshot of the staged changes |
+| `git log --oneline --graph --all` | Show a compact picture of the history |
+| `git diff` / `git diff --staged` | Show unstaged / staged line changes |
+| `git switch -c <branch>` | Create a branch and move to it |
+| `git switch <branch>` | Move to an existing branch |
+| `git merge <branch>` | Bring another branch's commits into the current branch |
+| `git pull` | Download and merge teammates' new commits |
+| `git push -u origin <branch>` | First push of a new branch (then just `git push`) |
+| `git restore <file>` | Discard unstaged edits to a file |
+| `git revert <commit-id>` | Safely undo a pushed commit |
+| `gh pr create` | Open a pull request from the terminal |
+
+## Where to Learn More
+
+- [Pro Git](https://git-scm.com/book) is the free official book. Chapters 1–3 cover everything in this beam.
+- [GitHub Docs](https://docs.github.com) covers pull requests, issues, and branch protection.
+- [GitHub Skills](https://skills.github.com) has short, hands-on courses that run inside real GitHub repositories.
+- [Learn Git Branching](https://learngitbranching.js.org) and [Oh My Git!](https://ohmygit.org) provide visual practice with branching, merging, and rebasing.
