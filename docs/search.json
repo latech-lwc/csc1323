@@ -740,7 +740,7 @@
     "href": "lessons/index.html",
     "title": "Lessons",
     "section": "",
-    "text": "More on Data Structures\nMore on Objects\nBuilding a Computer\nBeam - Problem Solving with Computers\nBeam - Software Engineering\nAlgorithms…Reloaded\nBeam - Artificial Intelligence\nBeam - Git for Beginners",
+    "text": "More on Data Structures\nMore on Objects\nBuilding a Computer\nBeam - Problem Solving with Computers\nBeam - Software Engineering\nAlgorithms…Reloaded\nBeam - Artificial Intelligence\nBeam - Git for Beginners\nBeam - Computer Networks",
     "crumbs": [
       "Lessons"
     ]
@@ -750,7 +750,7 @@
     "href": "lessons/index.html#contents",
     "title": "Lessons",
     "section": "",
-    "text": "More on Data Structures\nMore on Objects\nBuilding a Computer\nBeam - Problem Solving with Computers\nBeam - Software Engineering\nAlgorithms…Reloaded\nBeam - Artificial Intelligence\nBeam - Git for Beginners",
+    "text": "More on Data Structures\nMore on Objects\nBuilding a Computer\nBeam - Problem Solving with Computers\nBeam - Software Engineering\nAlgorithms…Reloaded\nBeam - Artificial Intelligence\nBeam - Git for Beginners\nBeam - Computer Networks",
     "crumbs": [
       "Lessons"
     ]
@@ -1364,6 +1364,316 @@
     ]
   },
   {
+    "objectID": "lessons/09 Beam - Computer Networks/04 The Domain Name System.html",
+    "href": "lessons/09 Beam - Computer Networks/04 The Domain Name System.html",
+    "title": "The Domain Name System",
+    "section": "",
+    "text": "Every machine on the Internet has an IP address, but people don’t think in IP addresses. Nobody types a string of numbers to go shopping; they type amazon.com. In this lesson, we will cover the Domain Name System (DNS), the service that turns names into addresses, and follow one lookup from start to finish.",
+    "crumbs": [
+      "Lessons",
+      "09 Beam - Computer Networks",
+      "The Domain Name System"
+    ]
+  },
+  {
+    "objectID": "lessons/09 Beam - Computer Networks/04 The Domain Name System.html#names-and-addresses",
+    "href": "lessons/09 Beam - Computer Networks/04 The Domain Name System.html#names-and-addresses",
+    "title": "The Domain Name System",
+    "section": "Names and Addresses",
+    "text": "Names and Addresses\nSuppose that you want to buy one of the latest computers the size of a credit card (e.g., a Raspberry Pi). To make life easier, you decide to search on Amazon. Typically, you just type amazon.com into your browser’s address bar, and it works…magically.\nRemembering the domain name amazon.com is easy. But where exactly is Amazon? We know that every node on the Internet has an IP address. Do you know Amazon’s IP address? It actually has many of them. Do you know even one? Odds are that you don’t. So how does your browser reach Amazon if you never told it an IP address?\nThe answer is the Domain Name System (DNS). The DNS’s job is to convert domain names into IP addresses. Formally, it resolves a domain name (like amazon.com) to an IP address (like 203.0.113.10).1",
+    "crumbs": [
+      "Lessons",
+      "09 Beam - Computer Networks",
+      "The Domain Name System"
+    ]
+  },
+  {
+    "objectID": "lessons/09 Beam - Computer Networks/04 The Domain Name System.html#the-dns-hierarchy",
+    "href": "lessons/09 Beam - Computer Networks/04 The Domain Name System.html#the-dns-hierarchy",
+    "title": "The Domain Name System",
+    "section": "The DNS Hierarchy",
+    "text": "The DNS Hierarchy\nThe DNS is hierarchical: it is organized like an upside-down tree, and no single server holds all of the answers.\n\n\n\nThe DNS hierarchy: the root, top-level domains, and authoritative servers\n\n\n\nAt the top are the root servers. They don’t know the address of amazon.com, but they know which servers are responsible for each top-level domain.\nNext are the top-level domain (TLD) servers. Each TLD covers an entire class of names: there is a TLD for all .com names, another for all .org names, and so on. Today, there are more than 1,400 TLDs, including country codes (e.g., .us, .uk, .jp) and newer ones (e.g., .app, .dev). The .com TLD servers don’t know amazon.com’s address either, but they know which servers are responsible for amazon.com.\nAt the bottom are the authoritative name servers for each domain. Amazon’s authoritative servers hold the official answer for amazon.com. Every domain must list at least two authoritative servers, so that if one goes down, the other can still answer. This is redundancy again!\n\nThere are only 13 named root server identities (a.root-servers.net through m.root-servers.net), run by 12 independent organizations. However, each identity is actually many machines in many places sharing the same address, a technique called anycast. Together, the root server system has nearly 2,000 machines around the world.2",
+    "crumbs": [
+      "Lessons",
+      "09 Beam - Computer Networks",
+      "The Domain Name System"
+    ]
+  },
+  {
+    "objectID": "lessons/09 Beam - Computer Networks/04 The Domain Name System.html#following-a-lookup",
+    "href": "lessons/09 Beam - Computer Networks/04 The Domain Name System.html#following-a-lookup",
+    "title": "The Domain Name System",
+    "section": "Following a Lookup",
+    "text": "Following a Lookup\nHere is what happens when you type amazon.com and press Enter.\nFirst, your computer checks whether it already knows the answer. Your browser and operating system both keep a cache of recent lookups in memory. If you visited amazon.com recently, the address is already there, and it is used right away.\nIf not, your computer asks a recursive resolver. This is a DNS server whose job is to do the legwork of finding answers on behalf of its users. Usually, it belongs to your Internet service provider (ISP), your school, or a public DNS service (e.g., Cloudflare’s 1.1.1.1 or Google’s 8.8.8.8). Because a resolver serves many people, there is a good chance that someone else recently asked for amazon.com, and the answer is already in its cache.\nIf the resolver doesn’t have the answer, it works its way down the hierarchy, one question at a time:\n\n\n\n\n\nsequenceDiagram\n    participant C as Your computer\n    participant R as Recursive resolver\n    participant Root as Root server\n    participant TLD as .com TLD server\n    participant A as amazon.com authoritative server\n    C-&gt;&gt;R: What is the address of amazon.com?\n    R-&gt;&gt;Root: amazon.com?\n    Root--&gt;&gt;R: I don't know. Ask the .com servers.\n    R-&gt;&gt;TLD: amazon.com?\n    TLD--&gt;&gt;R: I don't know. Ask amazon.com's servers.\n    R-&gt;&gt;A: amazon.com?\n    A--&gt;&gt;R: 203.0.113.10 (keep it for 60 seconds)\n    R--&gt;&gt;C: 203.0.113.10\n\n\n\n\n\n\n\nThe resolver asks a root server, which refers it to the .com TLD servers.\nThe resolver asks a .com TLD server, which refers it to amazon.com’s authoritative servers.\nThe resolver asks one of amazon.com’s authoritative servers, which replies with the IP address.\nThe resolver sends the answer back to your computer.\n\nNotice that your computer asks only one question; the resolver does all of the work. Root and TLD servers only ever give referrals. They never look up the final answer themselves.",
+    "crumbs": [
+      "Lessons",
+      "09 Beam - Computer Networks",
+      "The Domain Name System"
+    ]
+  },
+  {
+    "objectID": "lessons/09 Beam - Computer Networks/04 The Domain Name System.html#caching",
+    "href": "lessons/09 Beam - Computer Networks/04 The Domain Name System.html#caching",
+    "title": "The Domain Name System",
+    "section": "Caching",
+    "text": "Caching\nEach answer comes with a time to live (TTL), set by the domain’s owner. The TTL says how long the answer may be kept in a cache before it must be looked up again. Both the resolver and your computer cache the answer, and they also cache the referrals they received along the way. So the next time anyone using that resolver asks for amazon.com, or even for another .com name, much of the work is already done.\nTTLs range from a few seconds to a few days. Large sites often use short TTLs, sometimes just a minute or so, so that they can quickly shift traffic between data centers. Caching is the reason the DNS can handle the enormous number of lookups the Internet makes every second: most lookups are answered from a cache and never reach the root servers at all.\nOnce your browser finally has amazon.com’s IP address, it can request the Amazon Web page, and the search for a credit card-sized computer can actually begin!\n\n\n\n\n\n\nDid you know?\n\n\n\nTraditionally, DNS questions and answers are sent unencrypted, so anyone along the path can see which sites you look up. Newer protocols, such as DNS over HTTPS (DoH), encrypt these lookups, and most modern browsers can use them.",
+    "crumbs": [
+      "Lessons",
+      "09 Beam - Computer Networks",
+      "The Domain Name System"
+    ]
+  },
+  {
+    "objectID": "lessons/09 Beam - Computer Networks/04 The Domain Name System.html#summary",
+    "href": "lessons/09 Beam - Computer Networks/04 The Domain Name System.html#summary",
+    "title": "The Domain Name System",
+    "section": "Summary",
+    "text": "Summary\nThe following table summarizes the parts of the DNS discussed above:\n\n\n\n\n\n\n\nPart\nRole\n\n\n\n\nCache (browser and operating system)\nRemembers recent answers on your computer\n\n\nRecursive resolver\nFinds answers on behalf of its users and caches them\n\n\nRoot servers\nRefer resolvers to the correct TLD servers\n\n\nTLD servers\nRefer resolvers to a domain’s authoritative servers\n\n\nAuthoritative servers\nHold the official answers for a domain\n\n\nTime to live (TTL)\nHow long an answer may be cached",
+    "crumbs": [
+      "Lessons",
+      "09 Beam - Computer Networks",
+      "The Domain Name System"
+    ]
+  },
+  {
+    "objectID": "lessons/09 Beam - Computer Networks/04 The Domain Name System.html#knowledge-check",
+    "href": "lessons/09 Beam - Computer Networks/04 The Domain Name System.html#knowledge-check",
+    "title": "The Domain Name System",
+    "section": "Knowledge Check",
+    "text": "Knowledge Check\n1. What is the main job of the DNS?\n\n\nTo route packets between networks\n\n\nTo resolve domain names into IP addresses\n\n\nTo encrypt Web pages\n\n\nTo assign private addresses to devices in a home\n\n\n\n\n\n\n\n\nAnswer\n\n\n\n\n\nB) To resolve domain names into IP addresses. This lets people use names like amazon.com instead of numeric addresses.\n\n\n\n\n2. In a typical lookup, which server does most of the work of walking through the DNS hierarchy?\n\n\nYour Web browser\n\n\nThe root server\n\n\nThe recursive resolver\n\n\nThe Web server\n\n\n\n\n\n\n\n\nAnswer\n\n\n\n\n\nC) The recursive resolver. Your computer asks it one question, and the resolver asks the root, TLD, and authoritative servers in turn.\n\n\n\n\n3. Which server holds the official answer for the IP address of amazon.com?\n\n\nA root server\n\n\nA .com TLD server\n\n\nOne of amazon.com’s authoritative servers\n\n\nYour Wi-Fi router\n\n\n\n\n\n\n\n\nAnswer\n\n\n\n\n\nC) One of amazon.com’s authoritative servers. Root and TLD servers only refer the resolver to the next server down.\n\n\n\n\n4. What does a DNS answer’s time to live (TTL) control?\n\n\nHow long the answer may be cached before it must be looked up again\n\n\nHow long a Web page takes to load\n\n\nHow many routers a packet may pass through\n\n\nHow long a domain name is registered for\n\n\n\n\n\n\n\n\nAnswer\n\n\n\n\n\nA) How long the answer may be cached before it must be looked up again. The domain’s owner sets it.\n\n\n\n\n5. Why must every domain have at least two authoritative name servers?\n\n\nOne for IPv4 and one for IPv6\n\n\nFor redundancy: if one goes down, the other can still answer\n\n\nOne for sending email and one for receiving it\n\n\nBecause the root servers require exactly two\n\n\n\n\n\n\n\n\nAnswer\n\n\n\n\n\nB) For redundancy: if one goes down, the other can still answer. Redundancy appears throughout the design of the Internet.",
+    "crumbs": [
+      "Lessons",
+      "09 Beam - Computer Networks",
+      "The Domain Name System"
+    ]
+  },
+  {
+    "objectID": "lessons/09 Beam - Computer Networks/04 The Domain Name System.html#footnotes",
+    "href": "lessons/09 Beam - Computer Networks/04 The Domain Name System.html#footnotes",
+    "title": "The Domain Name System",
+    "section": "Footnotes",
+    "text": "Footnotes\n\n\n203.0.113.10 is an address reserved for use in examples. You will look up Amazon’s real addresses in the activity at the end of this beam.↩︎\nThe current count is shown on root-servers.org.↩︎",
+    "crumbs": [
+      "Lessons",
+      "09 Beam - Computer Networks",
+      "The Domain Name System"
+    ]
+  },
+  {
+    "objectID": "lessons/09 Beam - Computer Networks/03 IP Addresses.html",
+    "href": "lessons/09 Beam - Computer Networks/03 IP Addresses.html",
+    "title": "IP Addresses",
+    "section": "",
+    "text": "Just as a package needs an address to be delivered, so does every packet on a network. Most packages also include a return address, so that a package that can’t be delivered can be sent back. Packets work the same way: every packet includes both a destination address and a source address. In this lesson, we will cover how these addresses work, why the Internet nearly ran out of them, and the two solutions that keep it running: NAT and IPv6.",
+    "crumbs": [
+      "Lessons",
+      "09 Beam - Computer Networks",
+      "IP Addresses"
+    ]
+  },
+  {
+    "objectID": "lessons/09 Beam - Computer Networks/03 IP Addresses.html#tcp-and-ip",
+    "href": "lessons/09 Beam - Computer Networks/03 IP Addresses.html#tcp-and-ip",
+    "title": "IP Addresses",
+    "section": "TCP and IP",
+    "text": "TCP and IP\nThe Internet relies on many open protocols. Two of the most important work together, and are often called TCP/IP:\n\nThe Internet Protocol (IP) handles where packets go. It gives every device an address and moves each packet, hop by hop, toward its destination address. IP doesn’t promise that every packet will arrive or that packets will arrive in order.\nThe Transmission Control Protocol (TCP) handles how a message gets across reliably. It splits a message into numbered pieces, makes sure every piece arrives, resends any that get lost, and puts them back in order at the destination.\n\nIn this lesson, we focus on IP addresses. We will return to TCP in the lesson on loading a Web page.",
+    "crumbs": [
+      "Lessons",
+      "09 Beam - Computer Networks",
+      "IP Addresses"
+    ]
+  },
+  {
+    "objectID": "lessons/09 Beam - Computer Networks/03 IP Addresses.html#ipv4-addresses",
+    "href": "lessons/09 Beam - Computer Networks/03 IP Addresses.html#ipv4-addresses",
+    "title": "IP Addresses",
+    "section": "IPv4 Addresses",
+    "text": "IPv4 Addresses\nThere are two versions of IP addresses in use today. The first, IPv4, represents an address as four 8-bit numbers separated by dots. Since each number has eight bits, it ranges from 0 to 255. In total, an IPv4 address has 32 bits, broken into four octets of eight bits each. Here are two example IPv4 addresses: 10.3.244.126 and 192.168.0.1.\nThe number of possible IPv4 addresses is easy to calculate. Each octet can hold 256 different values (0 to 255), so there are:\n\\[256^4 = 2^{32} = 4{,}294{,}967{,}296\\]\nunique IPv4 addresses. This is called the address space of IPv4. Does that seem like enough?\nThink about it. How many devices do you own that connect to the Internet? Every device that has network access needs an IP address. Most households have many devices: laptops, phones, tablets, gaming consoles, smart TVs, streaming devices, smart speakers, Wi-Fi routers, and more. There are about 8.2 billion people in the world, and about 6 billion of them (roughly three-quarters) use the Internet.1 Even if each of those people had only one device, there would not be enough IPv4 addresses to go around! In fact, the global pool of unassigned IPv4 addresses ran out in 2011, and the regional organizations that hand out addresses ran out of new blocks over the following years. So how does it all work?",
+    "crumbs": [
+      "Lessons",
+      "09 Beam - Computer Networks",
+      "IP Addresses"
+    ]
+  },
+  {
+    "objectID": "lessons/09 Beam - Computer Networks/03 IP Addresses.html#private-addresses-and-nat",
+    "href": "lessons/09 Beam - Computer Networks/03 IP Addresses.html#private-addresses-and-nat",
+    "title": "IP Addresses",
+    "section": "Private Addresses and NAT",
+    "text": "Private Addresses and NAT\nThe solution relies on a clever trick called Network Address Translation (NAT). NAT translates addresses in one address space into another. To understand how, it is important to know that some IPv4 addresses are reserved as private addresses. Private addresses can be used inside any internal network, but they are never used directly on the public Internet. The three private ranges are:2\n\n\n\nPrivate Range\nExample\nNumber of Addresses\n\n\n\n\n10.0.0.0 to 10.255.255.255\n10.3.244.126\n16,777,216\n\n\n172.16.0.0 to 172.31.255.255\n172.20.5.17\n1,048,576\n\n\n192.168.0.0 to 192.168.255.255\n192.168.1.42\n65,536\n\n\n\nBecause private addresses are never used on the public Internet, every household and organization can reuse the same ones in its own internal network. Normally, devices with private addresses can only communicate with other devices in their own internal network. With NAT, however, a single device acts as a gateway between the internal network, called the Local Area Network (LAN), and the Internet, called the Wide Area Network (WAN).\nIn a typical home, the Wi-Fi router is the gateway. It has one public IPv4 address on the WAN side (an address reachable from the Internet). On the LAN side, it hands out private addresses to the devices in the home, usually from a small block like 192.168.1.0 to 192.168.1.255, which is room for about 250 devices. When a device in the home sends a packet to the Internet, the router replaces the device’s private source address with its own public address and remembers which device the conversation belongs to. When the reply comes back, the router translates the address back and passes the packet to the correct device.\nThe implications of this are huge. A home or an organization needs only one public IPv4 address to connect all of its devices to the Internet. And because every internal network can reuse the same private addresses, billions of devices can share the same small set of private addresses.\n\n\n\n\n\n\nDid you know?\n\n\n\nMany Internet service providers now do the same trick a second time. With carrier-grade NAT, many customers share a single public IPv4 address, and even your home router may receive a private-looking address from your provider. Mobile phone networks rely heavily on it.",
+    "crumbs": [
+      "Lessons",
+      "09 Beam - Computer Networks",
+      "IP Addresses"
+    ]
+  },
+  {
+    "objectID": "lessons/09 Beam - Computer Networks/03 IP Addresses.html#ipv6",
+    "href": "lessons/09 Beam - Computer Networks/03 IP Addresses.html#ipv6",
+    "title": "IP Addresses",
+    "section": "IPv6",
+    "text": "IPv6\nYou may wonder whether there is a better solution to running out of addresses, and you would be right. The Internet is constantly evolving: becoming more robust, more flexible, more scalable, and (hopefully) more secure. IPv6 solves the address shortage by making addresses much larger. An IPv6 address has 128 bits, written as eight groups of 16 bits each. Each group is written as four hexadecimal digits and separated from the next by a colon. For example:\n2001:0db8:85a3:0000:0000:8a2e:0370:7334\nTo make addresses easier to read, leading zeros in a group can be dropped, and one run of all-zero groups can be replaced with ::. So the address above can also be written as 2001:db8:85a3::8a2e:370:7334.\nDoes IPv6 have more addresses than IPv4? Clearly! In total, there are:\n\\[2^{128} \\approx 3.4 \\times 10^{38}\\]\nunique IPv6 addresses. That number is so large that you probably don’t know how to pronounce it: about 340 undecillion! To put it in perspective, that is roughly 667 sextillion (667 followed by 21 zeros) IPv6 addresses for every square meter of the Earth’s surface.\nWith so many addresses, every device can have its own public address, and NAT isn’t needed. However, switching the whole Internet over takes a long time, because every device, router, and server must support IPv6. For now, most networks run IPv4 and IPv6 side by side. In March 2026, for the first time, more than half of the users reaching Google did so over IPv6, although adoption varies widely from country to country.3",
+    "crumbs": [
+      "Lessons",
+      "09 Beam - Computer Networks",
+      "IP Addresses"
+    ]
+  },
+  {
+    "objectID": "lessons/09 Beam - Computer Networks/03 IP Addresses.html#summary",
+    "href": "lessons/09 Beam - Computer Networks/03 IP Addresses.html#summary",
+    "title": "IP Addresses",
+    "section": "Summary",
+    "text": "Summary\nThe following table summarizes IPv4 and IPv6:\n\n\n\n\n\n\n\n\nFeature\nIPv4\nIPv6\n\n\n\n\nAddress size\n32 bits\n128 bits\n\n\nWritten as\nFour decimal numbers, 0–255, separated by dots\nEight groups of four hexadecimal digits, separated by colons\n\n\nExample\n192.168.1.42\n2001:db8:85a3::8a2e:370:7334\n\n\nNumber of addresses\nAbout 4.3 billion\nAbout 3.4 × 1038\n\n\nNeeds NAT to share addresses?\nUsually\nNo",
+    "crumbs": [
+      "Lessons",
+      "09 Beam - Computer Networks",
+      "IP Addresses"
+    ]
+  },
+  {
+    "objectID": "lessons/09 Beam - Computer Networks/03 IP Addresses.html#knowledge-check",
+    "href": "lessons/09 Beam - Computer Networks/03 IP Addresses.html#knowledge-check",
+    "title": "IP Addresses",
+    "section": "Knowledge Check",
+    "text": "Knowledge Check\n1. Which protocol is responsible for addressing packets and moving them toward their destination?\n\n\nTCP\n\n\nIP\n\n\nHTTP\n\n\nSMTP\n\n\n\n\n\n\n\n\nAnswer\n\n\n\n\n\nB) IP. IP handles where packets go. TCP handles reliable, in-order delivery of the whole message.\n\n\n\n\n2. How many bits are in an IPv4 address?\n\n\n8\n\n\n32\n\n\n64\n\n\n128\n\n\n\n\n\n\n\n\nAnswer\n\n\n\n\n\nB) 32. Four octets of eight bits each, for about 4.3 billion possible addresses.\n\n\n\n\n3. Which of the following is a private IPv4 address that could be used inside a home network?\n\n\n8.8.8.8\n\n\n192.168.1.25\n\n\n256.10.4.1\n\n\n2001:db8::1\n\n\n\n\n\n\n\n\nAnswer\n\n\n\n\n\nB) 192.168.1.25. It is in the private 192.168.0.0 range. Option C is not valid (no octet can exceed 255), and option D is an IPv6 address.\n\n\n\n\n4. What does NAT allow a home Wi-Fi router to do?\n\n\nGive every device in the home its own public IPv4 address\n\n\nLet all of the devices in the home share one public IPv4 address\n\n\nConvert IPv4 addresses into domain names\n\n\nEncrypt all of the traffic in the home\n\n\n\n\n\n\n\n\nAnswer\n\n\n\n\n\nB) Let all of the devices in the home share one public IPv4 address. The router translates between private addresses on the LAN and its public address on the WAN.\n\n\n\n\n5. Why was IPv6 created?\n\n\nTo make Web pages load faster\n\n\nTo replace the DNS\n\n\nBecause the IPv4 address space is too small for the number of devices on the Internet\n\n\nTo encrypt all Internet traffic\n\n\n\n\n\n\n\n\nAnswer\n\n\n\n\n\nC) Because the IPv4 address space is too small for the number of devices on the Internet. IPv6’s 128-bit addresses provide about 3.4 × 1038 addresses.",
+    "crumbs": [
+      "Lessons",
+      "09 Beam - Computer Networks",
+      "IP Addresses"
+    ]
+  },
+  {
+    "objectID": "lessons/09 Beam - Computer Networks/03 IP Addresses.html#footnotes",
+    "href": "lessons/09 Beam - Computer Networks/03 IP Addresses.html#footnotes",
+    "title": "IP Addresses",
+    "section": "Footnotes",
+    "text": "Footnotes\n\n\nInternational Telecommunication Union, Facts and Figures 2025, November 2025.↩︎\nThese ranges are defined in RFC 1918.↩︎\nSee Google’s IPv6 statistics and the Internet Society’s article 18 Years Later, IPv6 Reaches Majority. Other measurements put worldwide IPv6 use somewhat lower.↩︎",
+    "crumbs": [
+      "Lessons",
+      "09 Beam - Computer Networks",
+      "IP Addresses"
+    ]
+  },
+  {
+    "objectID": "lessons/09 Beam - Computer Networks/index.html",
+    "href": "lessons/09 Beam - Computer Networks/index.html",
+    "title": "Beam - Computer Networks",
+    "section": "",
+    "text": "Every time you open a Web page, send a message, or stream a video, your device exchanges thousands of small messages with machines that may be on the other side of the world. In this beam, you will learn how that works: what the Internet actually is, how messages are broken into packets and routed across a network, how machines are addressed, how a name like amazon.com becomes an address, and what happens in the fraction of a second it takes to load a Web page.\nWork through the lessons in order. The activity at the end has you use real networking tools on your own computer to watch each of these ideas in action.",
+    "crumbs": [
+      "Lessons",
+      "09 Beam - Computer Networks"
+    ]
+  },
+  {
+    "objectID": "lessons/09 Beam - Computer Networks/index.html#contents",
+    "href": "lessons/09 Beam - Computer Networks/index.html#contents",
+    "title": "Beam - Computer Networks",
+    "section": "Contents",
+    "text": "Contents\n\nThe Internet and Cyberspace\nPackets and Routing\nIP Addresses\nThe Domain Name System\nLoading a Web Page\nActivity - Exploring Your Network\nWrapping Up Computer Networks",
+    "crumbs": [
+      "Lessons",
+      "09 Beam - Computer Networks"
+    ]
+  },
+  {
+    "objectID": "lessons/09 Beam - Computer Networks/02 Packets and Routing.html",
+    "href": "lessons/09 Beam - Computer Networks/02 Packets and Routing.html",
+    "title": "Packets and Routing",
+    "section": "",
+    "text": "When you request a Web page from a server on another continent, there is no single wire connecting your device to that server. Instead, your request hops from machine to machine across many networks until it arrives. In this lesson, we will cover how the Internet divides the work between clients and servers, how messages are broken into packets, and how routers pass those packets along until they reach their destination.",
+    "crumbs": [
+      "Lessons",
+      "09 Beam - Computer Networks",
+      "Packets and Routing"
+    ]
+  },
+  {
+    "objectID": "lessons/09 Beam - Computer Networks/02 Packets and Routing.html#clients-and-servers",
+    "href": "lessons/09 Beam - Computer Networks/02 Packets and Routing.html#clients-and-servers",
+    "title": "Packets and Routing",
+    "section": "Clients and Servers",
+    "text": "Clients and Servers\nMuch of the Internet operates using a client-server approach. In this approach, some machines act as servers, whose job is to provide information or a service. Other machines, usually the ones people use directly (e.g., phones, laptops, desktop computers, etc.), act as clients, which make requests to servers.\nFor example, your computer has a Web client, more commonly called a Web browser (e.g., Google Chrome, Mozilla Firefox, Safari, Microsoft Edge, etc.). A browser’s job is to let you request and view Web pages. It makes requests to Web servers across the Internet, and the servers respond with the pages.\nNot everything on the Internet is client-server. In a peer-to-peer (P2P) network, such as BitTorrent, every machine can act as both a client and a server, sharing pieces of files directly with the others.\nBut how does a request from your browser actually reach a Web server that may be on a different continent?",
+    "crumbs": [
+      "Lessons",
+      "09 Beam - Computer Networks",
+      "Packets and Routing"
+    ]
+  },
+  {
+    "objectID": "lessons/09 Beam - Computer Networks/02 Packets and Routing.html#routing",
+    "href": "lessons/09 Beam - Computer Networks/02 Packets and Routing.html#routing",
+    "title": "Packets and Routing",
+    "section": "Routing",
+    "text": "Routing\nIn a network like the Internet, there is rarely a direct connection from one node to another. Messages traveling across the Internet pass through many nodes on their way from a source to a destination. Therefore, nodes must be able to pass information along from node to node until it ultimately (and hopefully) reaches the destination node. This process is known as routing.\nRouting is a lot like shipping a package with UPS, FedEx, or the Post Office. You drop off a package at a local office or kiosk, or a driver picks it up. The package goes to a local warehouse along with many other packages. From there, it may go to a larger regional warehouse, and then it may be flown or driven by tractor trailer to another, even larger warehouse. This continues until the package reaches the warehouse nearest the receiver, and it is then delivered to your friend’s door. And, hopefully, it isn’t damaged…\nThere are a few things to notice about this. First, packages don’t necessarily take the same path every time. If you send several packages to the same friend, they may take different routes yet still arrive at your friend’s house. This is a good thing, because it provides redundancy: if part of a path is down for some reason, a package can take a different path and still arrive. This makes the system fault tolerant. The same is true in computer networks: messages may take different paths across the network from sender to receiver.\nSecond, some shipments are too large to send in a single box, so they are split into several smaller boxes that are sent separately (and may also take different paths). Similarly, messages on a computer network are usually too large to send all at once. They are split into small chunks for routing across the network. These chunks are called packets.",
+    "crumbs": [
+      "Lessons",
+      "09 Beam - Computer Networks",
+      "Packets and Routing"
+    ]
+  },
+  {
+    "objectID": "lessons/09 Beam - Computer Networks/02 Packets and Routing.html#packets",
+    "href": "lessons/09 Beam - Computer Networks/02 Packets and Routing.html#packets",
+    "title": "Packets and Routing",
+    "section": "Packets",
+    "text": "Packets\nA network packet has two main parts. The payload holds a piece of the overall message that the sender wants to deliver. The header holds information about the packet itself, such as:\n\nThe source address: where the packet came from.\nThe destination address: where the packet is going.\nA sequence number: where this packet’s data belongs within the larger message.\n\nA packet is typically at most about 1,500 bytes, so even a small Web page is split into many packets.\n\n\n\n\n\n\n\nHeader\nPayload\n\n\n\n\nSource address, destination address, sequence number, and more\nA piece of the message (e.g., part of a Web page)\n\n\n\nThe sequence number is a crucial part of the packet. Why? If a message is broken into many packets, and each packet may take a different path across the network, then it is possible (in fact, quite likely) that the packets will arrive out of order! The receiver needs some way to put the message back together correctly. The sequence numbers tell it where each packet’s data belongs.",
+    "crumbs": [
+      "Lessons",
+      "09 Beam - Computer Networks",
+      "Packets and Routing"
+    ]
+  },
+  {
+    "objectID": "lessons/09 Beam - Computer Networks/02 Packets and Routing.html#an-example",
+    "href": "lessons/09 Beam - Computer Networks/02 Packets and Routing.html#an-example",
+    "title": "Packets and Routing",
+    "section": "An Example",
+    "text": "An Example\nThe figure below shows a very simple network of five nodes, connected so that there is plenty of redundancy. Suppose that node 1 wants to send a message, split into many packets, to node 4.\n\n\n\n\n\n\n\n\n\nA small network with five nodes\n\n\n\n\n\n\n\nThree possible paths from node 1 to node 4\n\n\n\n\n\nWhich path could the packets take? Node 1 is directly connected to node 4, so some packets could take that link (shown in blue). However, that link might be carrying so much traffic that it is better to take another path. This is very much like traffic on roads and highways: sometimes it is better to take a different route when one is congested. Some packets could take the path shown in green (through node 5) to get to node 4. Others could take the path shown in red (through nodes 2 and 3). When the packets arrive, node 4 uses their sequence numbers to put the message back together, even if they arrived out of order.",
+    "crumbs": [
+      "Lessons",
+      "09 Beam - Computer Networks",
+      "Packets and Routing"
+    ]
+  },
+  {
+    "objectID": "lessons/09 Beam - Computer Networks/02 Packets and Routing.html#routers",
+    "href": "lessons/09 Beam - Computer Networks/02 Packets and Routing.html#routers",
+    "title": "Packets and Routing",
+    "section": "Routers",
+    "text": "Routers\nMany nodes in a network send and receive their own messages. Other nodes exist only to pass along traffic from one place to another. These nodes are called routers. Each router keeps a routing table: information about which nodes it is connected to and, for any destination, which neighbor to send a packet to so that it will eventually reach that destination. A router doesn’t need to know the entire path; it only needs to know the best next step, which is called the next hop.\nThe Internet is made up of tens of thousands of separately operated networks, such as those run by Internet service providers, universities, and large companies. Routers at the edges of these networks share information about which addresses they can reach using a protocol called BGP (Border Gateway Protocol). This is how a packet from your home network finds its way across many other networks to a server on the other side of the world.\n\n\n\n\n\n\nTip\n\n\n\nYou can see the routers your packets pass through! The traceroute command (called tracert on Windows) lists each hop between your computer and a destination. You will try it in the activity at the end of this beam.",
+    "crumbs": [
+      "Lessons",
+      "09 Beam - Computer Networks",
+      "Packets and Routing"
+    ]
+  },
+  {
+    "objectID": "lessons/09 Beam - Computer Networks/02 Packets and Routing.html#summary",
+    "href": "lessons/09 Beam - Computer Networks/02 Packets and Routing.html#summary",
+    "title": "Packets and Routing",
+    "section": "Summary",
+    "text": "Summary\nThe following table summarizes the key terms discussed above:\n\n\n\n\n\n\n\nTerm\nMeaning\n\n\n\n\nClient / Server\nA machine that makes requests / a machine that answers them\n\n\nPeer-to-peer\nA network where every machine can act as both client and server\n\n\nRouting\nPassing information from node to node until it reaches its destination\n\n\nPacket\nA small chunk of a larger message, sent across a network on its own\n\n\nHeader / Payload\nA packet’s addressing and control information / the piece of the message it carries\n\n\nSequence number\nIdentifies where a packet’s data belongs in the larger message\n\n\nRouter\nA node that forwards packets toward their destinations\n\n\nRouting table\nA router’s record of which neighbor to send packets to for each destination",
+    "crumbs": [
+      "Lessons",
+      "09 Beam - Computer Networks",
+      "Packets and Routing"
+    ]
+  },
+  {
+    "objectID": "lessons/09 Beam - Computer Networks/02 Packets and Routing.html#knowledge-check",
+    "href": "lessons/09 Beam - Computer Networks/02 Packets and Routing.html#knowledge-check",
+    "title": "Packets and Routing",
+    "section": "Knowledge Check",
+    "text": "Knowledge Check\n1. Why are messages split into packets before they are sent across a network?\n\n\nBecause packets are encrypted and messages are not\n\n\nBecause messages are usually too large to send all at once, and smaller packets can be routed independently\n\n\nBecause each packet must be sent to a different destination\n\n\nBecause routers can only read the first packet of a message\n\n\n\n\n\n\n\n\nAnswer\n\n\n\n\n\nB) Because messages are usually too large to send all at once, and smaller packets can be routed independently. Packets from the same message can even take different paths.\n\n\n\n\n2. What is the purpose of a packet’s sequence number?\n\n\nIt tells routers which path to take\n\n\nIt identifies the sender’s computer\n\n\nIt tells the receiver where the packet’s data belongs in the larger message\n\n\nIt counts how many routers the packet has passed through\n\n\n\n\n\n\n\n\nAnswer\n\n\n\n\n\nC) It tells the receiver where the packet’s data belongs in the larger message. Because packets can arrive out of order, the receiver needs sequence numbers to put the message back together.\n\n\n\n\n3. Which part of a packet contains the source and destination addresses?\n\n\nThe payload\n\n\nThe header\n\n\nThe routing table\n\n\nThe sequence\n\n\n\n\n\n\n\n\nAnswer\n\n\n\n\n\nB) The header. The payload contains the piece of the message being delivered.\n\n\n\n\n4. Why is it useful that packets can take different paths through a network?\n\n\nIt makes the network fault tolerant: if one path fails or is congested, packets can use another\n\n\nIt guarantees that packets arrive in order\n\n\nIt means the network needs fewer routers\n\n\nIt makes every packet arrive at the same time\n\n\n\n\n\n\n\n\nAnswer\n\n\n\n\n\nA) It makes the network fault tolerant: if one path fails or is congested, packets can use another. This redundancy is one of the Internet’s most important design features.\n\n\n\n\n5. What does a router use to decide where to send a packet next?\n\n\nThe packet’s payload\n\n\nA routing table\n\n\nThe sender’s Web browser\n\n\nThe DNS\n\n\n\n\n\n\n\n\nAnswer\n\n\n\n\n\nB) A routing table. It tells the router which neighbor to send the packet to (the next hop) so that it eventually reaches its destination.",
+    "crumbs": [
+      "Lessons",
+      "09 Beam - Computer Networks",
+      "Packets and Routing"
+    ]
+  },
+  {
     "objectID": "lessons/03 Building a Computer/07 Flip Flops/index.html",
     "href": "lessons/03 Building a Computer/07 Flip Flops/index.html",
     "title": "Flip Flops",
@@ -1816,6 +2126,366 @@
       "Lessons",
       "03 Building a Computer",
       "A Simple Computer"
+    ]
+  },
+  {
+    "objectID": "lessons/09 Beam - Computer Networks/06 Activity - Exploring Your Network.html",
+    "href": "lessons/09 Beam - Computer Networks/06 Activity - Exploring Your Network.html",
+    "title": "Activity - Exploring Your Network",
+    "section": "",
+    "text": "In this activity, you will use tools that are already built into your computer to watch the ideas from this beam in action: your own IP addresses, packets crossing the Internet, DNS lookups, and everything a browser does to load one page. Open a terminal (Terminal on macOS and Linux, or Command Prompt or PowerShell on Windows), and record your answers to the questions in each part.",
+    "crumbs": [
+      "Lessons",
+      "09 Beam - Computer Networks",
+      "Activity - Exploring Your Network"
+    ]
+  },
+  {
+    "objectID": "lessons/09 Beam - Computer Networks/06 Activity - Exploring Your Network.html#part-a-find-your-addresses",
+    "href": "lessons/09 Beam - Computer Networks/06 Activity - Exploring Your Network.html#part-a-find-your-addresses",
+    "title": "Activity - Exploring Your Network",
+    "section": "Part A: Find Your Addresses",
+    "text": "Part A: Find Your Addresses\nFirst, find the private address your computer uses on your local network:\nipconfig                  # Windows\nipconfig getifaddr en0    # macOS (Wi-Fi)\nip addr                   # Linux\nNext, visit test-ipv6.com in your browser. It shows your public IPv4 address and, if you have one, your IPv6 address.\n\nWhat is your computer’s private IPv4 address? Which private range from the IP Addresses lesson is it in?\nWhat is your public IPv4 address? Why is it different from your private address?\nDoes your network support IPv6? If so, write down your IPv6 address.",
+    "crumbs": [
+      "Lessons",
+      "09 Beam - Computer Networks",
+      "Activity - Exploring Your Network"
+    ]
+  },
+  {
+    "objectID": "lessons/09 Beam - Computer Networks/06 Activity - Exploring Your Network.html#part-b-measure-latency",
+    "href": "lessons/09 Beam - Computer Networks/06 Activity - Exploring Your Network.html#part-b-measure-latency",
+    "title": "Activity - Exploring Your Network",
+    "section": "Part B: Measure Latency",
+    "text": "Part B: Measure Latency\nThe ping command sends a small message to another machine and measures how long the reply takes.\nping -c 5 google.com      # macOS and Linux\nping -n 5 google.com      # Windows\n\nWhat is the average round-trip time (latency) in milliseconds?\nPing a site hosted far away, such as www.gov.uk (United Kingdom) or www.gov.au (Australia). How does its latency compare? Why?",
+    "crumbs": [
+      "Lessons",
+      "09 Beam - Computer Networks",
+      "Activity - Exploring Your Network"
+    ]
+  },
+  {
+    "objectID": "lessons/09 Beam - Computer Networks/06 Activity - Exploring Your Network.html#part-c-trace-the-route",
+    "href": "lessons/09 Beam - Computer Networks/06 Activity - Exploring Your Network.html#part-c-trace-the-route",
+    "title": "Activity - Exploring Your Network",
+    "section": "Part C: Trace the Route",
+    "text": "Part C: Trace the Route\nThe traceroute command lists each router (hop) that your packets pass through on the way to a destination.\ntraceroute google.com     # macOS and Linux\ntracert google.com        # Windows\n\nHow many hops does it take to reach the destination?\nWhich of the first few hops have private IP addresses? What device do you think the first hop is?\nRun the command a second time. Is the route exactly the same? Why might it be different?",
+    "crumbs": [
+      "Lessons",
+      "09 Beam - Computer Networks",
+      "Activity - Exploring Your Network"
+    ]
+  },
+  {
+    "objectID": "lessons/09 Beam - Computer Networks/06 Activity - Exploring Your Network.html#part-d-look-up-domain-names",
+    "href": "lessons/09 Beam - Computer Networks/06 Activity - Exploring Your Network.html#part-d-look-up-domain-names",
+    "title": "Activity - Exploring Your Network",
+    "section": "Part D: Look Up Domain Names",
+    "text": "Part D: Look Up Domain Names\nThe nslookup command asks your recursive resolver to resolve a domain name.\nnslookup amazon.com\nnslookup -type=AAAA google.com     # ask for IPv6 addresses\nOn macOS and Linux, the dig command shows more detail, including the time to live (TTL) of each answer. Adding +trace makes dig walk the hierarchy itself, from the root servers down, just like a recursive resolver:\ndig amazon.com\ndig +trace amazon.com\n\nWhat IP addresses does amazon.com resolve to? Why might there be more than one?\nWhat is the TTL of the answer? Run dig amazon.com again a few seconds later. Did the TTL go down? What does that tell you about caching?\nIn the dig +trace output, find the root servers, the .com TLD servers, and amazon.com’s authoritative servers.",
+    "crumbs": [
+      "Lessons",
+      "09 Beam - Computer Networks",
+      "Activity - Exploring Your Network"
+    ]
+  },
+  {
+    "objectID": "lessons/09 Beam - Computer Networks/06 Activity - Exploring Your Network.html#part-e-watch-a-page-load",
+    "href": "lessons/09 Beam - Computer Networks/06 Activity - Exploring Your Network.html#part-e-watch-a-page-load",
+    "title": "Activity - Exploring Your Network",
+    "section": "Part E: Watch a Page Load",
+    "text": "Part E: Watch a Page Load\n\nIn Chrome, Edge, or Firefox, open the developer tools (F12, or Cmd + Option + I on macOS) and select the Network tab.\nVisit a news site or another large Web site, and let the page finish loading.\nRight-click a column heading, and turn on the Protocol column.\n\n\nHow many requests did the page make? How much data was transferred in total?\nWhich protocols appear in the Protocol column (http/1.1, h2, or h3)? What does h3 mean?\nFind a request with a status code other than 200. What does that code mean?",
+    "crumbs": [
+      "Lessons",
+      "09 Beam - Computer Networks",
+      "Activity - Exploring Your Network"
+    ]
+  },
+  {
+    "objectID": "lessons/09 Beam - Computer Networks/06 Activity - Exploring Your Network.html#part-f-measure-bandwidth",
+    "href": "lessons/09 Beam - Computer Networks/06 Activity - Exploring Your Network.html#part-f-measure-bandwidth",
+    "title": "Activity - Exploring Your Network",
+    "section": "Part F: Measure Bandwidth",
+    "text": "Part F: Measure Bandwidth\nRun a speed test at speed.cloudflare.com or speedtest.net.\n\nWhat are your download speed, upload speed, and latency?\nAt your measured download speed, how long should a 2 GB game update take to download? Show your work. (Hint: 2 GB = 2,000 MB.)\nWhy might the real download take longer than your calculation?",
+    "crumbs": [
+      "Lessons",
+      "09 Beam - Computer Networks",
+      "Activity - Exploring Your Network"
+    ]
+  },
+  {
+    "objectID": "lessons/09 Beam - Computer Networks/05 Loading a Web Page.html",
+    "href": "lessons/09 Beam - Computer Networks/05 Loading a Web Page.html",
+    "title": "Loading a Web Page",
+    "section": "",
+    "text": "When you visit a Web page, it usually appears in less than a second. That is remarkable considering everything that has to happen. First, the domain name must be resolved to an IP address using the DNS. Then, your browser must connect to the server, set up encryption, request the page, and receive it, with every message split into packets that travel across many networks. In this lesson, we will cover what happens after the DNS lookup: the TCP handshake, the request itself, and the two measurements that determine how fast it all feels, latency and bandwidth.",
+    "crumbs": [
+      "Lessons",
+      "09 Beam - Computer Networks",
+      "Loading a Web Page"
+    ]
+  },
+  {
+    "objectID": "lessons/09 Beam - Computer Networks/05 Loading a Web Page.html#the-tcp-handshake",
+    "href": "lessons/09 Beam - Computer Networks/05 Loading a Web Page.html#the-tcp-handshake",
+    "title": "Loading a Web Page",
+    "section": "The TCP Handshake",
+    "text": "The TCP Handshake\nBefore a browser and a server can exchange any data over TCP, they must set up a connection with each other. They do this with a three-step exchange called the TCP handshake. Each side tells the other the sequence number it will start counting from, and each side confirms that it heard the other.\n\nSYN (“synchronize”): The client tells the server, “I’d like to connect, and my sequence numbers will start at x.”\nSYN-ACK (“synchronize-acknowledge”): The server replies, “I heard you. My sequence numbers will start at y.”\nACK (“acknowledge”): The client replies, “I heard you, too.”\n\nOnce the handshake is complete, the connection is open, and both sides know that the other is listening.",
+    "crumbs": [
+      "Lessons",
+      "09 Beam - Computer Networks",
+      "Loading a Web Page"
+    ]
+  },
+  {
+    "objectID": "lessons/09 Beam - Computer Networks/05 Loading a Web Page.html#securing-the-connection",
+    "href": "lessons/09 Beam - Computer Networks/05 Loading a Web Page.html#securing-the-connection",
+    "title": "Loading a Web Page",
+    "section": "Securing the Connection",
+    "text": "Securing the Connection\nToday, almost all Web traffic uses HTTPS, which encrypts everything sent between the browser and the server. Right after the TCP handshake, the browser and server perform a second handshake, the TLS handshake (TLS stands for Transport Layer Security). In it, the server proves its identity with a digital certificate, and the two sides agree on encryption keys. This is what the padlock icon in your browser’s address bar represents.",
+    "crumbs": [
+      "Lessons",
+      "09 Beam - Computer Networks",
+      "Loading a Web Page"
+    ]
+  },
+  {
+    "objectID": "lessons/09 Beam - Computer Networks/05 Loading a Web Page.html#requesting-the-page",
+    "href": "lessons/09 Beam - Computer Networks/05 Loading a Web Page.html#requesting-the-page",
+    "title": "Loading a Web Page",
+    "section": "Requesting the Page",
+    "text": "Requesting the Page\nOnly now can the browser make its actual request. The whole conversation looks like this:\n\n\n\n\n\nsequenceDiagram\n    participant C as Client (browser)\n    participant S as Web server\n    Note over S: Waiting for connections\n    C-&gt;&gt;S: SYN\n    S--&gt;&gt;C: SYN-ACK\n    C-&gt;&gt;S: ACK\n    Note over C,S: TCP connection open\n    C-&gt;&gt;S: TLS handshake\n    S--&gt;&gt;C: Certificate and encryption keys\n    Note over C,S: Encrypted connection ready\n    C-&gt;&gt;S: GET / (send me your page)\n    S--&gt;&gt;C: 200 OK, here is the HTML\n    C-&gt;&gt;S: GET /logo.png (same connection)\n    S--&gt;&gt;C: 200 OK, here is the image\n\n\n\n\n\n\nThe browser requests a page with an HTTP request such as GET /, and the server answers with a status code and the content. 200 OK means success. You have probably seen 404 Not Found, which means the server has no page at that address.\nBut wait, it’s even more complicated than that! The page the browser receives is just text: HTML that describes the page. Real Web pages also include images, styles, scripts, and video. As the browser reads the HTML, it finds references to these other files and requests each one. A typical modern Web page requires dozens of requests, and some require hundreds. Fortunately, the browser doesn’t need a new handshake for each one: it keeps the connection open and sends many requests over it. And all of this still usually takes less than a second!\n\n\n\n\n\n\nDid you know?\n\n\n\nThe newest version of HTTP, HTTP/3, doesn’t use TCP at all. It runs on a newer protocol called QUIC, which combines the connection and encryption handshakes into one step, so pages can start loading sooner. Your browser uses HTTP/3 automatically when the server supports it.",
+    "crumbs": [
+      "Lessons",
+      "09 Beam - Computer Networks",
+      "Loading a Web Page"
+    ]
+  },
+  {
+    "objectID": "lessons/09 Beam - Computer Networks/05 Loading a Web Page.html#when-packets-get-lost",
+    "href": "lessons/09 Beam - Computer Networks/05 Loading a Web Page.html#when-packets-get-lost",
+    "title": "Loading a Web Page",
+    "section": "When Packets Get Lost",
+    "text": "When Packets Get Lost\nWhat happens if a packet goes missing? Suppose a server’s response is split into 1,000 packets, and one of them is lost along the way. The receiver needs the entire message, so that packet must be sent again.\nTCP handles this automatically. As packets arrive, the receiver sends back acknowledgments (ACKs) saying which data it has received so far. If the sender doesn’t receive an acknowledgment for some data within a short time, or if the acknowledgments show that there is a gap, it retransmits the missing data. The sequence numbers tell both sides exactly which piece is missing, so only that piece is sent again. If a retransmitted packet is lost too, the process simply repeats. Neither the browser nor the user has to do anything, and it all usually happens in a fraction of a second.",
+    "crumbs": [
+      "Lessons",
+      "09 Beam - Computer Networks",
+      "Loading a Web Page"
+    ]
+  },
+  {
+    "objectID": "lessons/09 Beam - Computer Networks/05 Loading a Web Page.html#latency",
+    "href": "lessons/09 Beam - Computer Networks/05 Loading a Web Page.html#latency",
+    "title": "Loading a Web Page",
+    "section": "Latency",
+    "text": "Latency\nSometimes, a message takes noticeably long to get from the sender to the receiver and back. The time between sending a message and receiving it is called latency, and it is usually measured in milliseconds (ms). Some latency is unavoidable: a client may be requesting information from a server on the other side of the Earth, and even light takes time to travel. Light in a fiber optic cable travels about 200,000 kilometers per second. For example, New York and London are about 5,600 km apart, so a message cannot make the round trip in less than about 56 ms, even before routers and servers add their own delays.\nLatency is why the handshakes matter. Every round trip adds delay before the page can even start to load. This is one reason why large companies place servers in many cities around the world, close to their users, and why HTTP/3 works to reduce the number of handshakes.",
+    "crumbs": [
+      "Lessons",
+      "09 Beam - Computer Networks",
+      "Loading a Web Page"
+    ]
+  },
+  {
+    "objectID": "lessons/09 Beam - Computer Networks/05 Loading a Web Page.html#bandwidth",
+    "href": "lessons/09 Beam - Computer Networks/05 Loading a Web Page.html#bandwidth",
+    "title": "Loading a Web Page",
+    "section": "Bandwidth",
+    "text": "Bandwidth\nThe other measurement is bandwidth: the amount of data that can be sent over a network in a given amount of time. Bandwidth is measured as a bitrate: the number of bits that can be transmitted per second. Common units are megabits per second (Mbps) and gigabits per second (Gbps). Every network device has a maximum bitrate. Sometimes bandwidth is limited by hardware (e.g., a network card or a cable that only supports a certain bitrate), and sometimes it is limited by software (e.g., an ISP that limits speeds according to your plan).\nIn the United States, the median home broadband download speed is now around 300 Mbps, and fiber connections of 1 Gbps or more are increasingly common.1 Speeds vary widely, however, by provider, by the type of connection (fiber, cable, satellite, cellular), and by location.\nHow long would it take to download a 60-second video that is 50 megabytes (MB)? Notice that file sizes are measured in bytes (B), but network speeds are measured in bits (b), and one byte is eight bits. Network speeds also use decimal prefixes, so one megabit is exactly 1,000,000 bits.\n\\[50 \\text{ MB} \\times 8 = 400 \\text{ Mb}\\]\n\n\n\nConnection Speed\nTime to Download 400 Mb\n\n\n\n\n25 Mbps (slow)\n400 ÷ 25 = 16 seconds\n\n\n300 Mbps (typical U.S. home)\n400 ÷ 300 ≈ 1.3 seconds\n\n\n1 Gbps = 1,000 Mbps (fiber)\n400 ÷ 1,000 = 0.4 seconds\n\n\n\nIn practice, it takes a little longer, because of latency, handshakes, lost packets, and other traffic sharing the connection.\n\n\n\n\n\n\nTip\n\n\n\nBandwidth and latency are different things. Think of a highway: bandwidth is how many lanes it has, and latency is how long it takes to drive from one end to the other. Adding lanes lets more cars through at once, but it doesn’t make the trip shorter.",
+    "crumbs": [
+      "Lessons",
+      "09 Beam - Computer Networks",
+      "Loading a Web Page"
+    ]
+  },
+  {
+    "objectID": "lessons/09 Beam - Computer Networks/05 Loading a Web Page.html#summary",
+    "href": "lessons/09 Beam - Computer Networks/05 Loading a Web Page.html#summary",
+    "title": "Loading a Web Page",
+    "section": "Summary",
+    "text": "Summary\nThe following table summarizes the key terms discussed above:\n\n\n\n\n\n\n\nTerm\nMeaning\n\n\n\n\nTCP handshake\nSYN, SYN-ACK, ACK: the three steps that open a TCP connection\n\n\nTLS handshake\nProves the server’s identity and sets up encryption for HTTPS\n\n\nHTTP request / status code\nWhat the browser asks for (e.g., GET /) / the server’s result (e.g., 200 OK, 404 Not Found)\n\n\nAcknowledgment / Retransmission\nConfirms that data arrived / resends data that was lost\n\n\nLatency\nThe time it takes for a message to travel across the network\n\n\nBandwidth\nHow much data can be sent per second, measured in bits per second",
+    "crumbs": [
+      "Lessons",
+      "09 Beam - Computer Networks",
+      "Loading a Web Page"
+    ]
+  },
+  {
+    "objectID": "lessons/09 Beam - Computer Networks/05 Loading a Web Page.html#knowledge-check",
+    "href": "lessons/09 Beam - Computer Networks/05 Loading a Web Page.html#knowledge-check",
+    "title": "Loading a Web Page",
+    "section": "Knowledge Check",
+    "text": "Knowledge Check\n1. What are the three steps of the TCP handshake, in order?\n\n\nACK, SYN, SYN-ACK\n\n\nSYN, SYN-ACK, ACK\n\n\nGET, 200 OK, ACK\n\n\nSYN, ACK, FIN\n\n\n\n\n\n\n\n\nAnswer\n\n\n\n\n\nB) SYN, SYN-ACK, ACK. The client asks to connect, the server agrees and acknowledges, and the client acknowledges the server.\n\n\n\n\n2. What happens during the TLS handshake for an HTTPS connection?\n\n\nThe browser looks up the server’s IP address\n\n\nThe server proves its identity with a certificate, and the two sides agree on encryption keys\n\n\nThe browser downloads all of the page’s images\n\n\nThe router assigns the browser a private IP address\n\n\n\n\n\n\n\n\nAnswer\n\n\n\n\n\nB) The server proves its identity with a certificate, and the two sides agree on encryption keys. After that, everything sent over the connection is encrypted.\n\n\n\n\n3. A server sends 1,000 packets, and one is lost. What does TCP do?\n\n\nThe whole message is discarded, and the user must reload the page\n\n\nThe sender notices the missing acknowledgment and retransmits only the missing data\n\n\nThe receiver ignores the missing packet\n\n\nA new TCP handshake is required before anything else can happen\n\n\n\n\n\n\n\n\nAnswer\n\n\n\n\n\nB) The sender notices the missing acknowledgment and retransmits only the missing data. Sequence numbers identify exactly which data is missing.\n\n\n\n\n4. Your connection’s download speed is 200 Mbps. About how long does it take to download a 100 MB file, ignoring delays?\n\n\n0.5 seconds\n\n\n2 seconds\n\n\n4 seconds\n\n\n8 seconds\n\n\n\n\n\n\n\n\nAnswer\n\n\n\n\n\nC) 4 seconds. 100 MB × 8 = 800 Mb, and 800 Mb ÷ 200 Mbps = 4 seconds.\n\n\n\n\n5. Which statement best describes the difference between latency and bandwidth?\n\n\nThey are two names for the same thing\n\n\nLatency is how long a message takes to travel; bandwidth is how much data can be sent per second\n\n\nLatency is measured in bits per second; bandwidth is measured in milliseconds\n\n\nLatency only affects wireless links\n\n\n\n\n\n\n\n\nAnswer\n\n\n\n\n\nB) Latency is how long a message takes to travel; bandwidth is how much data can be sent per second. A connection can have high bandwidth and still have high latency.",
+    "crumbs": [
+      "Lessons",
+      "09 Beam - Computer Networks",
+      "Loading a Web Page"
+    ]
+  },
+  {
+    "objectID": "lessons/09 Beam - Computer Networks/05 Loading a Web Page.html#footnotes",
+    "href": "lessons/09 Beam - Computer Networks/05 Loading a Web Page.html#footnotes",
+    "title": "Loading a Web Page",
+    "section": "Footnotes",
+    "text": "Footnotes\n\n\nOokla, United States Speedtest Connectivity Report, 1H 2026, and Ookla’s Q1 2026 Wi-Fi 7 analysis, which reported a median fixed download speed of about 316 Mbps across all U.S. providers.↩︎",
+    "crumbs": [
+      "Lessons",
+      "09 Beam - Computer Networks",
+      "Loading a Web Page"
+    ]
+  },
+  {
+    "objectID": "lessons/09 Beam - Computer Networks/01 The Internet and Cyberspace.html",
+    "href": "lessons/09 Beam - Computer Networks/01 The Internet and Cyberspace.html",
+    "title": "The Internet and Cyberspace",
+    "section": "",
+    "text": "Most people have some idea of what the Internet is. After all, it is used every day, and it is somehow available on phones, laptops, desktop computers, tablets, and many other devices. Questions about virtually anything can be searched, and results seem to appear almost magically. In this lesson, we will look at what the Internet actually is, what it is made of, and how it fits into the even larger world of cyberspace.",
+    "crumbs": [
+      "Lessons",
+      "09 Beam - Computer Networks",
+      "The Internet and Cyberspace"
+    ]
+  },
+  {
+    "objectID": "lessons/09 Beam - Computer Networks/01 The Internet and Cyberspace.html#networks",
+    "href": "lessons/09 Beam - Computer Networks/01 The Internet and Cyberspace.html#networks",
+    "title": "The Internet and Cyberspace",
+    "section": "Networks",
+    "text": "Networks\nThe word “Internet” is short for inter-network. Generally speaking, a network is a system of connected components. You are probably part of a social network at your school, and many people are part of other social networks through social media (e.g., Instagram, TikTok, Facebook, X, etc.). The components in a social network are people (e.g., you, your friends, your family members, etc.). The connections depend on the type of social network. At school, perhaps the connection is that two students are in the same class. On social media, perhaps it is who someone has chosen to follow or add as a “friend.”\nThe connections in a network show how the components are related. Sometimes, two components are directly connected (e.g., you and a friend in the same class). Other times, two components are not directly connected, but they share a connection (e.g., someone who knows your friend but not you).",
+    "crumbs": [
+      "Lessons",
+      "09 Beam - Computer Networks",
+      "The Internet and Cyberspace"
+    ]
+  },
+  {
+    "objectID": "lessons/09 Beam - Computer Networks/01 The Internet and Cyberspace.html#computer-networks-and-the-internet",
+    "href": "lessons/09 Beam - Computer Networks/01 The Internet and Cyberspace.html#computer-networks-and-the-internet",
+    "title": "The Internet and Cyberspace",
+    "section": "Computer Networks and the Internet",
+    "text": "Computer Networks and the Internet\nThe Internet is also a network of interconnected components. These components are machines instead of people (although many of the machines are used by people). Formally, the Internet is a computer network. A computer network is a system of computing machines and the connections between them. So the Internet is just a really large computer network that spans the globe!\nSome of the machines in a computer network are easy to recognize (e.g., desktop computers, phones, tablets, laptops, Wi-Fi routers, etc.). But many more kinds of machines make up a computer network (e.g., routers, switches, load balancers, firewalls, intrusion detection and prevention systems, etc.). These may not be familiar to you, but they are part of computer networks, including the Internet.\nIn general, a computer network is made up of nodes (the components) and links (their connections). Nodes are things like computers and routers, and links represent how the nodes are connected to each other.\n\n\n\nA network is made up of nodes and the links that connect them.\n\n\nHow are links actually implemented? Sometimes, they are physical: a cable connects two nodes. These cables can carry electrical signals over copper wire (e.g., an Ethernet cable) or pulses of light through glass fiber (fiber optic cable). Fiber carries the most traffic: thousands of kilometers of undersea fiber optic cables connect the continents and carry the vast majority of traffic between them.\nOther times, links are wireless. Wireless links use a carrier signal on top of which data is modulated at the source and demodulated at the destination. A carrier signal is a wave of a certain length and amplitude that travels through the air from one point to another. Modulation is the process of layering, or encoding, data on top of a carrier signal. Demodulation is the process of extracting, or decoding, data from a carrier signal.\nThe wavelength of a carrier signal determines how far it can travel and what it can pass through. Long waves (e.g., AM radio waves, which are hundreds of meters long) can travel long distances and pass around large buildings. Short waves (e.g., Wi-Fi waves, which are only a few centimeters long) travel shorter distances and sometimes have difficulty passing through walls. Wi-Fi, cellular networks (e.g., 4G and 5G), Bluetooth, and satellite Internet are all examples of wireless links. The details of wireless links are beyond the scope of this lesson.",
+    "crumbs": [
+      "Lessons",
+      "09 Beam - Computer Networks",
+      "The Internet and Cyberspace"
+    ]
+  },
+  {
+    "objectID": "lessons/09 Beam - Computer Networks/01 The Internet and Cyberspace.html#the-internet-is-more-than-the-web",
+    "href": "lessons/09 Beam - Computer Networks/01 The Internet and Cyberspace.html#the-internet-is-more-than-the-web",
+    "title": "The Internet and Cyberspace",
+    "section": "The Internet Is More Than the Web",
+    "text": "The Internet Is More Than the Web\nSuppose that the Internet were the size of a zorb: a plastic ball about 12 feet across that people climb inside and roll down hills in (this is called zorbing, by the way). Inside this Internet zorb are many smaller spheres. That is, the Internet supports many different services, and some machines are dedicated to certain services.\n\n\n\nThe Internet supports many services; the World Wide Web is only one of them.\n\n\nSome of these spheres would be the size of large beach balls. For example, the World Wide Web (WWW) is the service that delivers Web pages containing content such as text, images, and video. The Web uses a set of rules called HTTP (HyperText Transfer Protocol), and its secure version, HTTPS. Opening the Google search page, for example, uses the Web. Although many people use the words “Web” and “Internet” interchangeably, the Web is only one part of the Internet.\nAnother beach ball-sized sphere is email. Email relies on its own protocols. A protocol is a set of rules that machines follow to communicate. The Simple Mail Transfer Protocol (SMTP) handles sending email between mail servers. The Internet Message Access Protocol (IMAP) and the older Post Office Protocol (POP3) let your email app retrieve messages from a mail server.\nNote that a single machine often has several duties. It is entirely possible for one machine to run both a Web server (which serves Web pages) and an email server (which sends and receives email). A server is a machine with software (and sometimes specialized hardware) installed that provides some kind of service to other machines.\nThere are many smaller spheres, too. Some are used for file sharing (e.g., BitTorrent). Others are used for FTP (File Transfer Protocol), for setting the correct time on devices (NTP, the Network Time Protocol), and for SSH (Secure SHell), which lets you securely log in to and control a remote machine. Some services are mostly historical: Telnet, an older way of opening a text-based connection to a remote machine, has largely been replaced by SSH because Telnet sends everything, including passwords, unencrypted. Usenet, an early system of discussion groups that was something like the Internet’s classified section, has been replaced by forums and social media.\nAnd then there’s the Domain Name System (DNS). It is a pretty large sphere within the zorb. Its job is to let people use names, like amazon.com, instead of numeric addresses to reach machines on the Internet. We will discuss the DNS in detail in a later lesson.",
+    "crumbs": [
+      "Lessons",
+      "09 Beam - Computer Networks",
+      "The Internet and Cyberspace"
+    ]
+  },
+  {
+    "objectID": "lessons/09 Beam - Computer Networks/01 The Internet and Cyberspace.html#open-standards",
+    "href": "lessons/09 Beam - Computer Networks/01 The Internet and Cyberspace.html#open-standards",
+    "title": "The Internet and Cyberspace",
+    "section": "Open Standards",
+    "text": "Open Standards\nBy now, you can see that the Internet provides many services, and the Web is only a small part of it. Most of these services are built on open standards. An open standard is a specification that is publicly available and usually free to use. Open standards are important because they let anyone build hardware and software that works with everyone else’s. In the end, this keeps the Internet widely accessible and decentralized, and it allows the Internet to grow easily.\nMany of the open standards used on the Internet are developed by the Internet Engineering Task Force (IETF). The IETF publishes its standards as numbered documents called RFCs (Requests for Comments); for example, the standard for IPv4 addresses is RFC 791, published in 1981. The IETF describes its overall goal simply: “to make the Internet work better.”1",
+    "crumbs": [
+      "Lessons",
+      "09 Beam - Computer Networks",
+      "The Internet and Cyberspace"
+    ]
+  },
+  {
+    "objectID": "lessons/09 Beam - Computer Networks/01 The Internet and Cyberspace.html#cyberspace",
+    "href": "lessons/09 Beam - Computer Networks/01 The Internet and Cyberspace.html#cyberspace",
+    "title": "The Internet and Cyberspace",
+    "section": "Cyberspace",
+    "text": "Cyberspace\nYou may have heard the term cyberspace. If the Internet is the size of a zorb, then cyberspace is the size of a football field! It is made up of many more nodes and links. Think of satellites, phones, wearable technology (e.g., smartwatches and fitness trackers), buoys in the ocean (which measure wave height and together form an early tsunami warning system), home security systems, the Mars rovers, and other cool space things. These may be connected to the Internet in some way; however, they often use separate (and sometimes isolated) networks to move information from one node to another. Portions of these separate networks may connect to the Internet, but generally, they are largely separate.\n\n\n\nCyberspace includes the Internet (center) and many other networks.\n\n\nFormally, cyberspace is “the domain in which digital information moves.”2 The term was coined by William Gibson, the author considered the father of the science fiction genre known as cyberpunk. He first used it in a 1982 short story and made it famous in his 1984 novel Neuromancer, where he describes cyberspace as “a consensual hallucination experienced daily by billions.” Interestingly, Gibson later admitted that he chose the word mainly because it sounded evocative; when he coined it, it had no precise meaning, even to him.",
+    "crumbs": [
+      "Lessons",
+      "09 Beam - Computer Networks",
+      "The Internet and Cyberspace"
+    ]
+  },
+  {
+    "objectID": "lessons/09 Beam - Computer Networks/01 The Internet and Cyberspace.html#summary",
+    "href": "lessons/09 Beam - Computer Networks/01 The Internet and Cyberspace.html#summary",
+    "title": "The Internet and Cyberspace",
+    "section": "Summary",
+    "text": "Summary\nThe following table summarizes the key terms discussed above:\n\n\n\n\n\n\n\nTerm\nMeaning\n\n\n\n\nNetwork\nA system of connected components\n\n\nComputer network\nA system of computing machines and the links between them\n\n\nNode / Link\nA component of a network / a connection between two nodes\n\n\nInternet\nA global computer network made up of many interconnected networks\n\n\nWorld Wide Web\nThe service that delivers Web pages over HTTP/HTTPS; one part of the Internet\n\n\nProtocol\nA set of rules that machines follow to communicate\n\n\nServer\nA machine that provides a service to other machines\n\n\nOpen standard\nA publicly available specification that anyone can use\n\n\nCyberspace\nThe domain in which digital information moves; larger than the Internet",
+    "crumbs": [
+      "Lessons",
+      "09 Beam - Computer Networks",
+      "The Internet and Cyberspace"
+    ]
+  },
+  {
+    "objectID": "lessons/09 Beam - Computer Networks/01 The Internet and Cyberspace.html#knowledge-check",
+    "href": "lessons/09 Beam - Computer Networks/01 The Internet and Cyberspace.html#knowledge-check",
+    "title": "The Internet and Cyberspace",
+    "section": "Knowledge Check",
+    "text": "Knowledge Check\n1. In a computer network, what are nodes and links?\n\n\nNodes are cables, and links are computers\n\n\nNodes are the components (such as computers and routers), and links are the connections between them\n\n\nNodes are Web pages, and links are hyperlinks\n\n\nNodes are people, and links are friendships\n\n\n\n\n\n\n\n\nAnswer\n\n\n\n\n\nB) Nodes are the components (such as computers and routers), and links are the connections between them. Links can be physical (copper or fiber optic cable) or wireless.\n\n\n\n\n2. Which statement about the Internet and the World Wide Web is true?\n\n\nThey are two names for the same thing\n\n\nThe Internet is one part of the Web\n\n\nThe Web is one of many services that run on the Internet\n\n\nThe Web existed before the Internet\n\n\n\n\n\n\n\n\nAnswer\n\n\n\n\n\nC) The Web is one of many services that run on the Internet. Email, DNS, SSH, file sharing, and many other services also run on the Internet.\n\n\n\n\n3. Which protocol is used to send email between mail servers?\n\n\nHTTP\n\n\nSMTP\n\n\nSSH\n\n\nDNS\n\n\n\n\n\n\n\n\nAnswer\n\n\n\n\n\nB) SMTP. The Simple Mail Transfer Protocol sends email. IMAP and POP3 are used to retrieve it.\n\n\n\n\n4. Why has SSH largely replaced Telnet?\n\n\nSSH is faster\n\n\nTelnet only works on wireless links\n\n\nTelnet sends everything, including passwords, unencrypted\n\n\nSSH is required to use the Web\n\n\n\n\n\n\n\n\nAnswer\n\n\n\n\n\nC) Telnet sends everything, including passwords, unencrypted. SSH encrypts the entire connection.\n\n\n\n\n5. Why are open standards important to the Internet?\n\n\nThey make the Internet more expensive to use\n\n\nThey let anyone build hardware and software that works with everyone else’s\n\n\nThey keep the details of the Internet secret\n\n\nThey allow only one company to run the Internet\n\n\n\n\n\n\n\n\nAnswer\n\n\n\n\n\nB) They let anyone build hardware and software that works with everyone else’s. This keeps the Internet accessible and decentralized, and it allows it to grow.",
+    "crumbs": [
+      "Lessons",
+      "09 Beam - Computer Networks",
+      "The Internet and Cyberspace"
+    ]
+  },
+  {
+    "objectID": "lessons/09 Beam - Computer Networks/01 The Internet and Cyberspace.html#footnotes",
+    "href": "lessons/09 Beam - Computer Networks/01 The Internet and Cyberspace.html#footnotes",
+    "title": "The Internet and Cyberspace",
+    "section": "Footnotes",
+    "text": "Footnotes\n\n\nFrom the IETF’s mission statement, RFC 3935. See the IETF’s introduction.↩︎\nAttributed to Dr. Jean Gourd at Louisiana Tech University.↩︎",
+    "crumbs": [
+      "Lessons",
+      "09 Beam - Computer Networks",
+      "The Internet and Cyberspace"
+    ]
+  },
+  {
+    "objectID": "lessons/09 Beam - Computer Networks/07 Wrapping Up Computer Networks.html",
+    "href": "lessons/09 Beam - Computer Networks/07 Wrapping Up Computer Networks.html",
+    "title": "Wrapping Up Computer Networks",
+    "section": "",
+    "text": "In this beam, you learned that the Internet is a global network of networks, and that the World Wide Web is only one of the many services it supports. You learned how messages are split into packets that are routed independently, and how IP addresses, NAT, and IPv6 let billions of devices be reached. You followed a DNS lookup through the hierarchy of servers. Finally, you saw everything that happens to load a single Web page: the TCP and TLS handshakes, HTTP requests, retransmission of lost packets, and the roles of latency and bandwidth.",
+    "crumbs": [
+      "Lessons",
+      "09 Beam - Computer Networks",
+      "Wrapping Up Computer Networks"
+    ]
+  },
+  {
+    "objectID": "lessons/09 Beam - Computer Networks/07 Wrapping Up Computer Networks.html#the-life-of-a-web-request",
+    "href": "lessons/09 Beam - Computer Networks/07 Wrapping Up Computer Networks.html#the-life-of-a-web-request",
+    "title": "Wrapping Up Computer Networks",
+    "section": "The Life of a Web Request",
+    "text": "The Life of a Web Request\nPutting it all together, here is what happens when you type amazon.com and press Enter:\n\nDNS lookup: your computer asks its recursive resolver for amazon.com’s IP address. The resolver answers from its cache, or it asks a root server, a .com TLD server, and an authoritative server.\nRouting: packets addressed to that IP address leave your computer, pass through your home router (which performs NAT), and hop from router to router across many networks.\nTCP handshake: your browser and the server exchange SYN, SYN-ACK, and ACK to open a connection.\nTLS handshake: the server proves its identity, and the two sides agree on encryption keys.\nHTTP requests: your browser requests the page, and then the images, styles, and scripts the page refers to, over the same connection.\nReliable delivery: TCP acknowledges the data as it arrives, retransmits anything lost, and reassembles everything in order using sequence numbers.",
+    "crumbs": [
+      "Lessons",
+      "09 Beam - Computer Networks",
+      "Wrapping Up Computer Networks"
+    ]
+  },
+  {
+    "objectID": "lessons/09 Beam - Computer Networks/07 Wrapping Up Computer Networks.html#key-terms",
+    "href": "lessons/09 Beam - Computer Networks/07 Wrapping Up Computer Networks.html#key-terms",
+    "title": "Wrapping Up Computer Networks",
+    "section": "Key Terms",
+    "text": "Key Terms\n\n\n\n\n\n\n\nTerm\nMeaning\n\n\n\n\nNode / Link\nA component of a network / a connection between two nodes\n\n\nProtocol\nA set of rules that machines follow to communicate\n\n\nPacket\nA small chunk of a message, with a header and a payload\n\n\nRouter\nA node that forwards packets toward their destinations\n\n\nIP\nAddresses packets and moves them toward their destination\n\n\nTCP\nDelivers a whole message reliably and in order\n\n\nIPv4 / IPv6\n32-bit addresses (about 4.3 billion) / 128-bit addresses (about 3.4 × 1038)\n\n\nNAT\nLets many devices with private addresses share one public address\n\n\nDNS\nResolves domain names into IP addresses\n\n\nTTL\nHow long a DNS answer may be cached\n\n\nHTTPS / TLS\nThe Web’s protocol / the encryption that secures it\n\n\nLatency / Bandwidth\nHow long data takes to travel / how much data can travel per second",
+    "crumbs": [
+      "Lessons",
+      "09 Beam - Computer Networks",
+      "Wrapping Up Computer Networks"
+    ]
+  },
+  {
+    "objectID": "lessons/09 Beam - Computer Networks/07 Wrapping Up Computer Networks.html#where-to-learn-more",
+    "href": "lessons/09 Beam - Computer Networks/07 Wrapping Up Computer Networks.html#where-to-learn-more",
+    "title": "Wrapping Up Computer Networks",
+    "section": "Where to Learn More",
+    "text": "Where to Learn More\n\nHow DNS Works is an illustrated comic that follows a DNS lookup step by step.\nCloudflare Learning Center has short, readable articles on DNS, TCP/IP, HTTPS, and more.\nSubmarine Cable Map shows the undersea fiber optic cables that connect the continents.\nCloudflare Radar shows live data about Internet traffic, outages, and the adoption of protocols like IPv6 and HTTP/3.",
+    "crumbs": [
+      "Lessons",
+      "09 Beam - Computer Networks",
+      "Wrapping Up Computer Networks"
     ]
   },
   {

@@ -1,0 +1,148 @@
+---
+title: IP Addresses
+---
+
+Just as a package needs an address to be delivered, so does every packet on a network. Most packages also include a return address, so that a package that can't be delivered can be sent back. Packets work the same way: every packet includes both a destination address and a source address. In this lesson, we will cover how these addresses work, why the Internet nearly ran out of them, and the two solutions that keep it running: **NAT** and **IPv6**.
+
+## TCP and IP
+
+The Internet relies on many open protocols. Two of the most important work together, and are often called **TCP/IP**:
+
+- The **Internet Protocol** (IP) handles **where** packets go. It gives every device an address and moves each packet, hop by hop, toward its destination address. IP doesn't promise that every packet will arrive or that packets will arrive in order.
+- The **Transmission Control Protocol** (TCP) handles **how** a message gets across reliably. It splits a message into numbered pieces, makes sure every piece arrives, resends any that get lost, and puts them back in order at the destination.
+
+In this lesson, we focus on IP addresses. We will return to TCP in the lesson on loading a Web page.
+
+## IPv4 Addresses
+
+There are two versions of IP addresses in use today. The first, **IPv4**, represents an address as four 8-bit numbers separated by dots. Since each number has eight bits, it ranges from 0 to 255. In total, an IPv4 address has 32 bits, broken into four **octets** of eight bits each. Here are two example IPv4 addresses: `10.3.244.126` and `192.168.0.1`.
+
+The number of possible IPv4 addresses is easy to calculate. Each octet can hold 256 different values (0 to 255), so there are:
+
+$$256^4 = 2^{32} = 4{,}294{,}967{,}296$$
+
+unique IPv4 addresses. This is called the **address space** of IPv4. Does that seem like enough?
+
+Think about it. How many devices do you own that connect to the Internet? Every device that has network access needs an IP address. Most households have many devices: laptops, phones, tablets, gaming consoles, smart TVs, streaming devices, smart speakers, Wi-Fi routers, and more. There are about 8.2 billion people in the world, and about 6 billion of them (roughly three-quarters) use the Internet.[^itu] Even if each of those people had only **one** device, there would not be enough IPv4 addresses to go around! In fact, the global pool of unassigned IPv4 addresses ran out in 2011, and the regional organizations that hand out addresses ran out of new blocks over the following years. So how does it all work?
+
+## Private Addresses and NAT
+
+The solution relies on a clever trick called **Network Address Translation** (NAT). NAT translates addresses in one address space into another. To understand how, it is important to know that some IPv4 addresses are reserved as **private** addresses. Private addresses can be used inside any internal network, but they are never used directly on the public Internet. The three private ranges are:[^rfc1918]
+
+|Private Range  |Example    | Number of Addresses |
+|:---  |:--------- | ---: |
+| `10.0.0.0` to `10.255.255.255` | `10.3.244.126` | 16,777,216 |
+| `172.16.0.0` to `172.31.255.255` | `172.20.5.17` | 1,048,576 |
+| `192.168.0.0` to `192.168.255.255` | `192.168.1.42` | 65,536 |
+
+Because private addresses are never used on the public Internet, every household and organization can reuse the same ones in its own internal network. Normally, devices with private addresses can only communicate with other devices in their own internal network. With NAT, however, a single device acts as a **gateway** between the internal network, called the **Local Area Network** (LAN), and the Internet, called the **Wide Area Network** (WAN).
+
+In a typical home, the Wi-Fi router is the gateway. It has one public IPv4 address on the WAN side (an address reachable from the Internet). On the LAN side, it hands out private addresses to the devices in the home, usually from a small block like `192.168.1.0` to `192.168.1.255`, which is room for about 250 devices. When a device in the home sends a packet to the Internet, the router replaces the device's private source address with its own public address and remembers which device the conversation belongs to. When the reply comes back, the router translates the address back and passes the packet to the correct device.
+
+The implications of this are huge. A home or an organization needs only one public IPv4 address to connect all of its devices to the Internet. And because every internal network can reuse the same private addresses, billions of devices can share the same small set of private addresses.
+
+::: {.callout-note title="Did you know?"}
+Many Internet service providers now do the same trick a second time. With **carrier-grade NAT**, many customers share a single public IPv4 address, and even your home router may receive a private-looking address from your provider. Mobile phone networks rely heavily on it.
+:::
+
+## IPv6
+
+You may wonder whether there is a better solution to running out of addresses, and you would be right. The Internet is constantly evolving: becoming more robust, more flexible, more scalable, and (hopefully) more secure. **IPv6** solves the address shortage by making addresses much larger. An IPv6 address has 128 bits, written as eight groups of 16 bits each. Each group is written as four hexadecimal digits and separated from the next by a colon. For example:
+
+```text
+2001:0db8:85a3:0000:0000:8a2e:0370:7334
+```
+
+To make addresses easier to read, leading zeros in a group can be dropped, and one run of all-zero groups can be replaced with `::`. So the address above can also be written as `2001:db8:85a3::8a2e:370:7334`.
+
+Does IPv6 have more addresses than IPv4? Clearly! In total, there are:
+
+$$2^{128} \approx 3.4 \times 10^{38}$$
+
+unique IPv6 addresses. That number is so large that you probably don't know how to pronounce it: about 340 undecillion! To put it in perspective, that is roughly 667 sextillion (667 followed by 21 zeros) IPv6 addresses for every square meter of the Earth's surface.
+
+With so many addresses, every device can have its own public address, and NAT isn't needed. However, switching the whole Internet over takes a long time, because every device, router, and server must support IPv6. For now, most networks run IPv4 and IPv6 side by side. In March 2026, for the first time, more than half of the users reaching Google did so over IPv6, although adoption varies widely from country to country.[^ipv6]
+
+## Summary
+
+The following table summarizes IPv4 and IPv6:
+
+|Feature  |IPv4    | IPv6 |
+|:---  |:--------- | :--- |
+| Address size | 32 bits | 128 bits |
+| Written as | Four decimal numbers, 0–255, separated by dots | Eight groups of four hexadecimal digits, separated by colons |
+| Example | `192.168.1.42` | `2001:db8:85a3::8a2e:370:7334` |
+| Number of addresses | About 4.3 billion | About 3.4 × 10^38^ |
+| Needs NAT to share addresses? | Usually | No |
+
+
+## Knowledge Check
+
+**1.** Which protocol is responsible for addressing packets and moving them toward their destination?
+
+- A) TCP
+- B) IP
+- C) HTTP
+- D) SMTP
+
+::: {.callout-note collapse="true" title="Answer"}
+**B) IP.** IP handles where packets go. TCP handles reliable, in-order delivery of the whole message.
+:::
+
+---
+
+**2.** How many bits are in an IPv4 address?
+
+- A) 8
+- B) 32
+- C) 64
+- D) 128
+
+::: {.callout-note collapse="true" title="Answer"}
+**B) 32.** Four octets of eight bits each, for about 4.3 billion possible addresses.
+:::
+
+---
+
+**3.** Which of the following is a private IPv4 address that could be used inside a home network?
+
+- A) `8.8.8.8`
+- B) `192.168.1.25`
+- C) `256.10.4.1`
+- D) `2001:db8::1`
+
+::: {.callout-note collapse="true" title="Answer"}
+**B) `192.168.1.25`.** It is in the private `192.168.0.0` range. Option C is not valid (no octet can exceed 255), and option D is an IPv6 address.
+:::
+
+---
+
+**4.** What does NAT allow a home Wi-Fi router to do?
+
+- A) Give every device in the home its own public IPv4 address
+- B) Let all of the devices in the home share one public IPv4 address
+- C) Convert IPv4 addresses into domain names
+- D) Encrypt all of the traffic in the home
+
+::: {.callout-note collapse="true" title="Answer"}
+**B) Let all of the devices in the home share one public IPv4 address.** The router translates between private addresses on the LAN and its public address on the WAN.
+:::
+
+---
+
+**5.** Why was IPv6 created?
+
+- A) To make Web pages load faster
+- B) To replace the DNS
+- C) Because the IPv4 address space is too small for the number of devices on the Internet
+- D) To encrypt all Internet traffic
+
+::: {.callout-note collapse="true" title="Answer"}
+**C) Because the IPv4 address space is too small for the number of devices on the Internet.** IPv6's 128-bit addresses provide about 3.4 × 10^38^ addresses.
+:::
+
+[^itu]: International Telecommunication Union, [*Facts and Figures 2025*](https://www.itu.int/en/mediacentre/Pages/PR-2025-11-17-facts-and-figures.aspx), November 2025.
+
+[^rfc1918]: These ranges are defined in RFC 1918.
+
+[^ipv6]: See [Google's IPv6 statistics](https://www.google.com/ipv6/statistics.html) and the Internet Society's article [*18 Years Later, IPv6 Reaches Majority*](https://pulse.internetsociety.org/blog/18-years-later-ipv6-reaches-majority). Other measurements put worldwide IPv6 use somewhat lower.

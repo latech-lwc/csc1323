@@ -88,6 +88,16 @@ website:
               - "lessons/08 Beam - Git/07 Fixing Mistakes.qmd"
               - "lessons/08 Beam - Git/08 Activity - Git Practice.qmd"
               - "lessons/08 Beam - Git/09 Wrapping Up Git.qmd"
+          - section: "09 Beam - Computer Networks"
+            href: "lessons/09 Beam - Computer Networks/index.qmd"
+            contents:
+              - "lessons/09 Beam - Computer Networks/01 The Internet and Cyberspace.qmd"
+              - "lessons/09 Beam - Computer Networks/02 Packets and Routing.qmd"
+              - "lessons/09 Beam - Computer Networks/03 IP Addresses.qmd"
+              - "lessons/09 Beam - Computer Networks/04 The Domain Name System.qmd"
+              - "lessons/09 Beam - Computer Networks/05 Loading a Web Page.qmd"
+              - "lessons/09 Beam - Computer Networks/06 Activity - Exploring Your Network.qmd"
+              - "lessons/09 Beam - Computer Networks/07 Wrapping Up Computer Networks.qmd"
 
       - section: "Activities"
         href: "activities/index.qmd"

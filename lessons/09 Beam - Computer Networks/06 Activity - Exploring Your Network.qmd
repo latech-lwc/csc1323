@@ -1,0 +1,88 @@
+---
+title: "Activity - Exploring Your Network"
+---
+
+In this activity, you will use tools that are already built into your computer to watch the ideas from this beam in action: your own IP addresses, packets crossing the Internet, DNS lookups, and everything a browser does to load one page. Open a terminal (**Terminal** on macOS and Linux, or **Command Prompt** or **PowerShell** on Windows), and record your answers to the questions in each part.
+
+::: {.callout-note}
+Some networks, including some school networks, block certain kinds of traffic. If a command times out or shows only `*` characters, that's normal. Note it in your answers, and try it again on another network if you can.
+:::
+
+## Part A: Find Your Addresses
+
+First, find the private address your computer uses on your local network:
+
+```bash
+ipconfig                  # Windows
+ipconfig getifaddr en0    # macOS (Wi-Fi)
+ip addr                   # Linux
+```
+
+Next, visit [test-ipv6.com](https://test-ipv6.com) in your browser. It shows your **public** IPv4 address and, if you have one, your IPv6 address.
+
+- [ ] What is your computer's private IPv4 address? Which private range from the IP Addresses lesson is it in?
+- [ ] What is your public IPv4 address? Why is it different from your private address?
+- [ ] Does your network support IPv6? If so, write down your IPv6 address.
+
+## Part B: Measure Latency
+
+The `ping` command sends a small message to another machine and measures how long the reply takes.
+
+```bash
+ping -c 5 google.com      # macOS and Linux
+ping -n 5 google.com      # Windows
+```
+
+- [ ] What is the average round-trip time (latency) in milliseconds?
+- [ ] Ping a site hosted far away, such as `www.gov.uk` (United Kingdom) or `www.gov.au` (Australia). How does its latency compare? Why?
+
+## Part C: Trace the Route
+
+The `traceroute` command lists each router (hop) that your packets pass through on the way to a destination.
+
+```bash
+traceroute google.com     # macOS and Linux
+tracert google.com        # Windows
+```
+
+- [ ] How many hops does it take to reach the destination?
+- [ ] Which of the first few hops have private IP addresses? What device do you think the first hop is?
+- [ ] Run the command a second time. Is the route exactly the same? Why might it be different?
+
+## Part D: Look Up Domain Names
+
+The `nslookup` command asks your recursive resolver to resolve a domain name.
+
+```bash
+nslookup amazon.com
+nslookup -type=AAAA google.com     # ask for IPv6 addresses
+```
+
+On macOS and Linux, the `dig` command shows more detail, including the time to live (TTL) of each answer. Adding `+trace` makes `dig` walk the hierarchy itself, from the root servers down, just like a recursive resolver:
+
+```bash
+dig amazon.com
+dig +trace amazon.com
+```
+
+- [ ] What IP addresses does amazon.com resolve to? Why might there be more than one?
+- [ ] What is the TTL of the answer? Run `dig amazon.com` again a few seconds later. Did the TTL go down? What does that tell you about caching?
+- [ ] In the `dig +trace` output, find the root servers, the `.com` TLD servers, and amazon.com's authoritative servers.
+
+## Part E: Watch a Page Load
+
+1. In Chrome, Edge, or Firefox, open the developer tools (**F12**, or **Cmd + Option + I** on macOS) and select the **Network** tab.
+2. Visit a news site or another large Web site, and let the page finish loading.
+3. Right-click a column heading, and turn on the **Protocol** column.
+
+- [ ] How many requests did the page make? How much data was transferred in total?
+- [ ] Which protocols appear in the Protocol column (`http/1.1`, `h2`, or `h3`)? What does `h3` mean?
+- [ ] Find a request with a status code other than `200`. What does that code mean?
+
+## Part F: Measure Bandwidth
+
+Run a speed test at [speed.cloudflare.com](https://speed.cloudflare.com) or [speedtest.net](https://www.speedtest.net).
+
+- [ ] What are your download speed, upload speed, and latency?
+- [ ] At your measured download speed, how long should a 2 GB game update take to download? Show your work. (Hint: 2 GB = 2,000 MB.)
+- [ ] Why might the real download take longer than your calculation?

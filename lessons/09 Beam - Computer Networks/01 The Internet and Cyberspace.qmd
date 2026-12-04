@@ -1,0 +1,143 @@
+---
+title: The Internet and Cyberspace
+---
+
+Most people have some idea of what the Internet is. After all, it is used every day, and it is somehow available on phones, laptops, desktop computers, tablets, and many other devices. Questions about virtually anything can be searched, and results seem to appear almost magically. In this lesson, we will look at what the Internet actually is, what it is made of, and how it fits into the even larger world of cyberspace.
+
+## Networks
+
+The word "Internet" is short for **inter-network**. Generally speaking, a **network** is a system of connected components. You are probably part of a social network at your school, and many people are part of other social networks through social media (e.g., Instagram, TikTok, Facebook, X, etc.). The components in a social network are people (e.g., you, your friends, your family members, etc.). The connections depend on the type of social network. At school, perhaps the connection is that two students are in the same class. On social media, perhaps it is who someone has chosen to follow or add as a "friend."
+
+The connections in a network show how the components are related. Sometimes, two components are directly connected (e.g., you and a friend in the same class). Other times, two components are not directly connected, but they share a connection (e.g., someone who knows your friend but not you).
+
+## Computer Networks and the Internet
+
+The **Internet** is also a network of interconnected components. These components are machines instead of people (although many of the machines are used by people). Formally, the Internet is a computer network. A **computer network** is a system of computing machines and the connections between them. So the Internet is just a really large computer network that spans the globe!
+
+Some of the machines in a computer network are easy to recognize (e.g., desktop computers, phones, tablets, laptops, Wi-Fi routers, etc.). But many more kinds of machines make up a computer network (e.g., routers, switches, load balancers, firewalls, intrusion detection and prevention systems, etc.). These may not be familiar to you, but they are part of computer networks, including the Internet.
+
+In general, a computer network is made up of **nodes** (the components) and **links** (their connections). Nodes are things like computers and routers, and links represent how the nodes are connected to each other.
+
+![A network is made up of nodes and the links that connect them.](images/node-link.png){width="60%" fig-align="center"}
+
+How are links actually implemented? Sometimes, they are physical: a cable connects two nodes. These cables can carry electrical signals over copper wire (e.g., an Ethernet cable) or pulses of light through glass fiber (**fiber optic** cable). Fiber carries the most traffic: thousands of kilometers of undersea fiber optic cables connect the continents and carry the vast majority of traffic between them.
+
+Other times, links are **wireless**. Wireless links use a carrier signal on top of which data is modulated at the source and demodulated at the destination. A **carrier signal** is a wave of a certain length and amplitude that travels through the air from one point to another. **Modulation** is the process of layering, or encoding, data on top of a carrier signal. **Demodulation** is the process of extracting, or decoding, data from a carrier signal.
+
+The wavelength of a carrier signal determines how far it can travel and what it can pass through. Long waves (e.g., AM radio waves, which are hundreds of meters long) can travel long distances and pass around large buildings. Short waves (e.g., Wi-Fi waves, which are only a few centimeters long) travel shorter distances and sometimes have difficulty passing through walls. Wi-Fi, cellular networks (e.g., 4G and 5G), Bluetooth, and satellite Internet are all examples of wireless links. The details of wireless links are beyond the scope of this lesson.
+
+## The Internet Is More Than the Web
+
+Suppose that the Internet were the size of a zorb: a plastic ball about 12 feet across that people climb inside and roll down hills in (this is called zorbing, by the way). Inside this Internet zorb are many smaller spheres. That is, the Internet supports many different services, and some machines are dedicated to certain services.
+
+![The Internet supports many services; the World Wide Web is only one of them.](images/internet-services.png){width="55%" fig-align="center"}
+
+Some of these spheres would be the size of large beach balls. For example, the **World Wide Web** (WWW) is the service that delivers Web pages containing content such as text, images, and video. The Web uses a set of rules called **HTTP** (HyperText Transfer Protocol), and its secure version, **HTTPS**. Opening the Google search page, for example, uses the Web. Although many people use the words "Web" and "Internet" interchangeably, the Web is only one part of the Internet.
+
+Another beach ball-sized sphere is email. Email relies on its own protocols. A **protocol** is a set of rules that machines follow to communicate. The **Simple Mail Transfer Protocol** (SMTP) handles sending email between mail servers. The **Internet Message Access Protocol** (IMAP) and the older **Post Office Protocol** (POP3) let your email app retrieve messages from a mail server.
+
+Note that a single machine often has several duties. It is entirely possible for one machine to run both a Web server (which serves Web pages) and an email server (which sends and receives email). A **server** is a machine with software (and sometimes specialized hardware) installed that provides some kind of service to other machines.
+
+There are many smaller spheres, too. Some are used for file sharing (e.g., BitTorrent). Others are used for FTP (File Transfer Protocol), for setting the correct time on devices (NTP, the Network Time Protocol), and for SSH (Secure SHell), which lets you securely log in to and control a remote machine. Some services are mostly historical: **Telnet**, an older way of opening a text-based connection to a remote machine, has largely been replaced by SSH because Telnet sends everything, including passwords, unencrypted. **Usenet**, an early system of discussion groups that was something like the Internet's classified section, has been replaced by forums and social media.
+
+And then there's the **Domain Name System** (DNS). It is a pretty large sphere within the zorb. Its job is to let people use names, like amazon.com, instead of numeric addresses to reach machines on the Internet. We will discuss the DNS in detail in a later lesson.
+
+## Open Standards
+
+By now, you can see that the Internet provides many services, and the Web is only a small part of it. Most of these services are built on open standards. An **open standard** is a specification that is publicly available and usually free to use. Open standards are important because they let anyone build hardware and software that works with everyone else's. In the end, this keeps the Internet widely accessible and decentralized, and it allows the Internet to grow easily.
+
+Many of the open standards used on the Internet are developed by the **Internet Engineering Task Force** (IETF). The IETF publishes its standards as numbered documents called **RFCs** (Requests for Comments); for example, the standard for IPv4 addresses is RFC 791, published in 1981. The IETF describes its overall goal simply: "to make the Internet work better."[^ietf]
+
+## Cyberspace
+
+You may have heard the term cyberspace. If the Internet is the size of a zorb, then cyberspace is the size of a football field! It is made up of many more nodes and links. Think of satellites, phones, wearable technology (e.g., smartwatches and fitness trackers), buoys in the ocean (which measure wave height and together form an early tsunami warning system), home security systems, the Mars rovers, and other cool space things. These may be connected to the Internet in some way; however, they often use separate (and sometimes isolated) networks to move information from one node to another. Portions of these separate networks may connect to the Internet, but generally, they are largely separate.
+
+![Cyberspace includes the Internet (center) and many other networks.](images/cyberspace.png){width="55%" fig-align="center"}
+
+Formally, **cyberspace** is "the domain in which digital information moves."[^gourd] The term was coined by William Gibson, the author considered the father of the science fiction genre known as cyberpunk. He first used it in a 1982 short story and made it famous in his 1984 novel *Neuromancer*, where he describes cyberspace as "a consensual hallucination experienced daily by billions." Interestingly, Gibson later admitted that he chose the word mainly because it sounded evocative; when he coined it, it had no precise meaning, even to him.
+
+## Summary
+
+The following table summarizes the key terms discussed above:
+
+|Term  |Meaning    |
+|:---  |:--------- |
+| Network | A system of connected components |
+| Computer network | A system of computing machines and the links between them |
+| Node / Link | A component of a network / a connection between two nodes |
+| Internet | A global computer network made up of many interconnected networks |
+| World Wide Web | The service that delivers Web pages over HTTP/HTTPS; one part of the Internet |
+| Protocol | A set of rules that machines follow to communicate |
+| Server | A machine that provides a service to other machines |
+| Open standard | A publicly available specification that anyone can use |
+| Cyberspace | The domain in which digital information moves; larger than the Internet |
+
+
+## Knowledge Check
+
+**1.** In a computer network, what are nodes and links?
+
+- A) Nodes are cables, and links are computers
+- B) Nodes are the components (such as computers and routers), and links are the connections between them
+- C) Nodes are Web pages, and links are hyperlinks
+- D) Nodes are people, and links are friendships
+
+::: {.callout-note collapse="true" title="Answer"}
+**B) Nodes are the components (such as computers and routers), and links are the connections between them.** Links can be physical (copper or fiber optic cable) or wireless.
+:::
+
+---
+
+**2.** Which statement about the Internet and the World Wide Web is true?
+
+- A) They are two names for the same thing
+- B) The Internet is one part of the Web
+- C) The Web is one of many services that run on the Internet
+- D) The Web existed before the Internet
+
+::: {.callout-note collapse="true" title="Answer"}
+**C) The Web is one of many services that run on the Internet.** Email, DNS, SSH, file sharing, and many other services also run on the Internet.
+:::
+
+---
+
+**3.** Which protocol is used to send email between mail servers?
+
+- A) HTTP
+- B) SMTP
+- C) SSH
+- D) DNS
+
+::: {.callout-note collapse="true" title="Answer"}
+**B) SMTP.** The Simple Mail Transfer Protocol sends email. IMAP and POP3 are used to retrieve it.
+:::
+
+---
+
+**4.** Why has SSH largely replaced Telnet?
+
+- A) SSH is faster
+- B) Telnet only works on wireless links
+- C) Telnet sends everything, including passwords, unencrypted
+- D) SSH is required to use the Web
+
+::: {.callout-note collapse="true" title="Answer"}
+**C) Telnet sends everything, including passwords, unencrypted.** SSH encrypts the entire connection.
+:::
+
+---
+
+**5.** Why are open standards important to the Internet?
+
+- A) They make the Internet more expensive to use
+- B) They let anyone build hardware and software that works with everyone else's
+- C) They keep the details of the Internet secret
+- D) They allow only one company to run the Internet
+
+::: {.callout-note collapse="true" title="Answer"}
+**B) They let anyone build hardware and software that works with everyone else's.** This keeps the Internet accessible and decentralized, and it allows it to grow.
+:::
+
+[^ietf]: From the IETF's mission statement, RFC 3935. See the [IETF's introduction](https://www.ietf.org/about/introduction/).
+
+[^gourd]: Attributed to Dr. Jean Gourd at Louisiana Tech University.

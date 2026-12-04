@@ -1,0 +1,40 @@
+---
+title: Wrapping Up Computer Networks
+---
+
+In this beam, you learned that the Internet is a global network of networks, and that the World Wide Web is only one of the many services it supports. You learned how messages are split into packets that are routed independently, and how IP addresses, NAT, and IPv6 let billions of devices be reached. You followed a DNS lookup through the hierarchy of servers. Finally, you saw everything that happens to load a single Web page: the TCP and TLS handshakes, HTTP requests, retransmission of lost packets, and the roles of latency and bandwidth.
+
+## The Life of a Web Request
+
+Putting it all together, here is what happens when you type amazon.com and press **Enter**:
+
+1. **DNS lookup:** your computer asks its recursive resolver for amazon.com's IP address. The resolver answers from its cache, or it asks a root server, a `.com` TLD server, and an authoritative server.
+2. **Routing:** packets addressed to that IP address leave your computer, pass through your home router (which performs NAT), and hop from router to router across many networks.
+3. **TCP handshake:** your browser and the server exchange SYN, SYN-ACK, and ACK to open a connection.
+4. **TLS handshake:** the server proves its identity, and the two sides agree on encryption keys.
+5. **HTTP requests:** your browser requests the page, and then the images, styles, and scripts the page refers to, over the same connection.
+6. **Reliable delivery:** TCP acknowledges the data as it arrives, retransmits anything lost, and reassembles everything in order using sequence numbers.
+
+## Key Terms
+
+|Term  |Meaning    |
+|:---  |:--------- |
+| Node / Link | A component of a network / a connection between two nodes |
+| Protocol | A set of rules that machines follow to communicate |
+| Packet | A small chunk of a message, with a header and a payload |
+| Router | A node that forwards packets toward their destinations |
+| IP | Addresses packets and moves them toward their destination |
+| TCP | Delivers a whole message reliably and in order |
+| IPv4 / IPv6 | 32-bit addresses (about 4.3 billion) / 128-bit addresses (about 3.4 × 10^38^) |
+| NAT | Lets many devices with private addresses share one public address |
+| DNS | Resolves domain names into IP addresses |
+| TTL | How long a DNS answer may be cached |
+| HTTPS / TLS | The Web's protocol / the encryption that secures it |
+| Latency / Bandwidth | How long data takes to travel / how much data can travel per second |
+
+## Where to Learn More
+
+- [How DNS Works](https://howdns.works) is an illustrated comic that follows a DNS lookup step by step.
+- [Cloudflare Learning Center](https://www.cloudflare.com/learning/) has short, readable articles on DNS, TCP/IP, HTTPS, and more.
+- [Submarine Cable Map](https://www.submarinecablemap.com) shows the undersea fiber optic cables that connect the continents.
+- [Cloudflare Radar](https://radar.cloudflare.com) shows live data about Internet traffic, outages, and the adoption of protocols like IPv6 and HTTP/3.
