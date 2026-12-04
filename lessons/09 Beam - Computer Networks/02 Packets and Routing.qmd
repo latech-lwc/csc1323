@@ -1,0 +1,144 @@
+---
+title: Packets and Routing
+---
+
+When you request a Web page from a server on another continent, there is no single wire connecting your device to that server. Instead, your request hops from machine to machine across many networks until it arrives. In this lesson, we will cover how the Internet divides the work between clients and servers, how messages are broken into **packets**, and how **routers** pass those packets along until they reach their destination.
+
+## Clients and Servers
+
+Much of the Internet operates using a **client-server** approach. In this approach, some machines act as **servers**, whose job is to provide information or a service. Other machines, usually the ones people use directly (e.g., phones, laptops, desktop computers, etc.), act as **clients**, which make requests to servers.
+
+For example, your computer has a Web client, more commonly called a **Web browser** (e.g., Google Chrome, Mozilla Firefox, Safari, Microsoft Edge, etc.). A browser's job is to let you request and view Web pages. It makes requests to Web servers across the Internet, and the servers respond with the pages.
+
+Not everything on the Internet is client-server. In a **peer-to-peer** (P2P) network, such as BitTorrent, every machine can act as both a client and a server, sharing pieces of files directly with the others.
+
+But how does a request from your browser actually reach a Web server that may be on a different continent?
+
+## Routing
+
+In a network like the Internet, there is rarely a direct connection from one node to another. Messages traveling across the Internet pass through many nodes on their way from a source to a destination. Therefore, nodes must be able to pass information along from node to node until it ultimately (and hopefully) reaches the destination node. This process is known as **routing**.
+
+Routing is a lot like shipping a package with UPS, FedEx, or the Post Office. You drop off a package at a local office or kiosk, or a driver picks it up. The package goes to a local warehouse along with many other packages. From there, it may go to a larger regional warehouse, and then it may be flown or driven by tractor trailer to another, even larger warehouse. This continues until the package reaches the warehouse nearest the receiver, and it is then delivered to your friend's door. And, hopefully, it isn't damaged…
+
+There are a few things to notice about this. First, packages don't necessarily take the same path every time. If you send several packages to the same friend, they may take different routes yet still arrive at your friend's house. This is a good thing, because it provides **redundancy**: if part of a path is down for some reason, a package can take a different path and still arrive. This makes the system **fault tolerant**. The same is true in computer networks: messages may take different paths across the network from sender to receiver.
+
+Second, some shipments are too large to send in a single box, so they are split into several smaller boxes that are sent separately (and may also take different paths). Similarly, messages on a computer network are usually too large to send all at once. They are split into small chunks for routing across the network. These chunks are called **packets**.
+
+## Packets
+
+A network packet has two main parts. The **payload** holds a piece of the overall message that the sender wants to deliver. The **header** holds information about the packet itself, such as:
+
+- The **source address**: where the packet came from.
+- The **destination address**: where the packet is going.
+- A **sequence number**: where this packet's data belongs within the larger message.
+
+A packet is typically at most about 1,500 bytes, so even a small Web page is split into many packets.
+
+|Header |Payload |
+|:---   |:---    |
+| Source address, destination address, sequence number, and more | A piece of the message (e.g., part of a Web page) |
+
+The sequence number is a crucial part of the packet. Why? If a message is broken into many packets, and each packet may take a different path across the network, then it is possible (in fact, quite likely) that the packets will arrive **out of order**! The receiver needs some way to put the message back together correctly. The sequence numbers tell it where each packet's data belongs.
+
+## An Example
+
+The figure below shows a very simple network of five nodes, connected so that there is plenty of redundancy. Suppose that node 1 wants to send a message, split into many packets, to node 4.
+
+::: {layout-ncol=2}
+![A small network with five nodes](images/routing-network.png)
+
+![Three possible paths from node 1 to node 4](images/routing-paths.png)
+:::
+
+Which path could the packets take? Node 1 is directly connected to node 4, so some packets could take that link (shown in blue). However, that link might be carrying so much traffic that it is better to take another path. This is very much like traffic on roads and highways: sometimes it is better to take a different route when one is congested. Some packets could take the path shown in green (through node 5) to get to node 4. Others could take the path shown in red (through nodes 2 and 3). When the packets arrive, node 4 uses their sequence numbers to put the message back together, even if they arrived out of order.
+
+## Routers
+
+Many nodes in a network send and receive their own messages. Other nodes exist only to pass along traffic from one place to another. These nodes are called **routers**. Each router keeps a **routing table**: information about which nodes it is connected to and, for any destination, which neighbor to send a packet to so that it will eventually reach that destination. A router doesn't need to know the entire path; it only needs to know the best next step, which is called the next **hop**.
+
+The Internet is made up of tens of thousands of separately operated networks, such as those run by Internet service providers, universities, and large companies. Routers at the edges of these networks share information about which addresses they can reach using a protocol called **BGP** (Border Gateway Protocol). This is how a packet from your home network finds its way across many other networks to a server on the other side of the world.
+
+::: {.callout-tip}
+You can see the routers your packets pass through! The `traceroute` command (called `tracert` on Windows) lists each hop between your computer and a destination. You will try it in the activity at the end of this beam.
+:::
+
+## Summary
+
+The following table summarizes the key terms discussed above:
+
+|Term  |Meaning    |
+|:---  |:--------- |
+| Client / Server | A machine that makes requests / a machine that answers them |
+| Peer-to-peer | A network where every machine can act as both client and server |
+| Routing | Passing information from node to node until it reaches its destination |
+| Packet | A small chunk of a larger message, sent across a network on its own |
+| Header / Payload | A packet's addressing and control information / the piece of the message it carries |
+| Sequence number | Identifies where a packet's data belongs in the larger message |
+| Router | A node that forwards packets toward their destinations |
+| Routing table | A router's record of which neighbor to send packets to for each destination |
+
+
+## Knowledge Check
+
+**1.** Why are messages split into packets before they are sent across a network?
+
+- A) Because packets are encrypted and messages are not
+- B) Because messages are usually too large to send all at once, and smaller packets can be routed independently
+- C) Because each packet must be sent to a different destination
+- D) Because routers can only read the first packet of a message
+
+::: {.callout-note collapse="true" title="Answer"}
+**B) Because messages are usually too large to send all at once, and smaller packets can be routed independently.** Packets from the same message can even take different paths.
+:::
+
+---
+
+**2.** What is the purpose of a packet's sequence number?
+
+- A) It tells routers which path to take
+- B) It identifies the sender's computer
+- C) It tells the receiver where the packet's data belongs in the larger message
+- D) It counts how many routers the packet has passed through
+
+::: {.callout-note collapse="true" title="Answer"}
+**C) It tells the receiver where the packet's data belongs in the larger message.** Because packets can arrive out of order, the receiver needs sequence numbers to put the message back together.
+:::
+
+---
+
+**3.** Which part of a packet contains the source and destination addresses?
+
+- A) The payload
+- B) The header
+- C) The routing table
+- D) The sequence
+
+::: {.callout-note collapse="true" title="Answer"}
+**B) The header.** The payload contains the piece of the message being delivered.
+:::
+
+---
+
+**4.** Why is it useful that packets can take different paths through a network?
+
+- A) It makes the network fault tolerant: if one path fails or is congested, packets can use another
+- B) It guarantees that packets arrive in order
+- C) It means the network needs fewer routers
+- D) It makes every packet arrive at the same time
+
+::: {.callout-note collapse="true" title="Answer"}
+**A) It makes the network fault tolerant: if one path fails or is congested, packets can use another.** This redundancy is one of the Internet's most important design features.
+:::
+
+---
+
+**5.** What does a router use to decide where to send a packet next?
+
+- A) The packet's payload
+- B) A routing table
+- C) The sender's Web browser
+- D) The DNS
+
+::: {.callout-note collapse="true" title="Answer"}
+**B) A routing table.** It tells the router which neighbor to send the packet to (the next hop) so that it eventually reaches its destination.
+:::

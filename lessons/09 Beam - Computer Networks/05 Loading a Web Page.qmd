@@ -1,0 +1,164 @@
+---
+title: Loading a Web Page
+---
+
+When you visit a Web page, it usually appears in less than a second. That is remarkable considering everything that has to happen. First, the domain name must be resolved to an IP address using the DNS. Then, your browser must connect to the server, set up encryption, request the page, and receive it, with every message split into packets that travel across many networks. In this lesson, we will cover what happens after the DNS lookup: the **TCP handshake**, the request itself, and the two measurements that determine how fast it all feels, **latency** and **bandwidth**.
+
+## The TCP Handshake
+
+Before a browser and a server can exchange any data over TCP, they must set up a **connection** with each other. They do this with a three-step exchange called the **TCP handshake**. Each side tells the other the sequence number it will start counting from, and each side confirms that it heard the other.
+
+1. **SYN** ("synchronize"): The client tells the server, "I'd like to connect, and my sequence numbers will start at *x*."
+2. **SYN-ACK** ("synchronize-acknowledge"): The server replies, "I heard you. My sequence numbers will start at *y*."
+3. **ACK** ("acknowledge"): The client replies, "I heard you, too."
+
+Once the handshake is complete, the connection is open, and both sides know that the other is listening.
+
+## Securing the Connection
+
+Today, almost all Web traffic uses **HTTPS**, which encrypts everything sent between the browser and the server. Right after the TCP handshake, the browser and server perform a second handshake, the **TLS handshake** (TLS stands for Transport Layer Security). In it, the server proves its identity with a digital **certificate**, and the two sides agree on encryption keys. This is what the padlock icon in your browser's address bar represents.
+
+## Requesting the Page
+
+Only now can the browser make its actual request. The whole conversation looks like this:
+
+```{mermaid}
+sequenceDiagram
+    participant C as Client (browser)
+    participant S as Web server
+    Note over S: Waiting for connections
+    C->>S: SYN
+    S-->>C: SYN-ACK
+    C->>S: ACK
+    Note over C,S: TCP connection open
+    C->>S: TLS handshake
+    S-->>C: Certificate and encryption keys
+    Note over C,S: Encrypted connection ready
+    C->>S: GET / (send me your page)
+    S-->>C: 200 OK, here is the HTML
+    C->>S: GET /logo.png (same connection)
+    S-->>C: 200 OK, here is the image
+```
+
+The browser requests a page with an **HTTP request** such as `GET /`, and the server answers with a **status code** and the content. `200 OK` means success. You have probably seen `404 Not Found`, which means the server has no page at that address.
+
+But wait, it's even more complicated than that! The page the browser receives is just text: **HTML** that describes the page. Real Web pages also include images, styles, scripts, and video. As the browser reads the HTML, it finds references to these other files and requests each one. A typical modern Web page requires dozens of requests, and some require hundreds. Fortunately, the browser doesn't need a new handshake for each one: it keeps the connection open and sends many requests over it. And all of this still usually takes less than a second!
+
+::: {.callout-note title="Did you know?"}
+The newest version of HTTP, **HTTP/3**, doesn't use TCP at all. It runs on a newer protocol called **QUIC**, which combines the connection and encryption handshakes into one step, so pages can start loading sooner. Your browser uses HTTP/3 automatically when the server supports it.
+:::
+
+## When Packets Get Lost
+
+What happens if a packet goes missing? Suppose a server's response is split into 1,000 packets, and one of them is lost along the way. The receiver needs the entire message, so that packet must be sent again.
+
+TCP handles this automatically. As packets arrive, the receiver sends back **acknowledgments** (ACKs) saying which data it has received so far. If the sender doesn't receive an acknowledgment for some data within a short time, or if the acknowledgments show that there is a gap, it **retransmits** the missing data. The sequence numbers tell both sides exactly which piece is missing, so only that piece is sent again. If a retransmitted packet is lost too, the process simply repeats. Neither the browser nor the user has to do anything, and it all usually happens in a fraction of a second.
+
+## Latency
+
+Sometimes, a message takes noticeably long to get from the sender to the receiver and back. The time between sending a message and receiving it is called **latency**, and it is usually measured in milliseconds (ms). Some latency is unavoidable: a client may be requesting information from a server on the other side of the Earth, and even light takes time to travel. Light in a fiber optic cable travels about 200,000 kilometers per second. For example, New York and London are about 5,600 km apart, so a message cannot make the round trip in less than about 56 ms, even before routers and servers add their own delays.
+
+Latency is why the handshakes matter. Every round trip adds delay before the page can even start to load. This is one reason why large companies place servers in many cities around the world, close to their users, and why HTTP/3 works to reduce the number of handshakes.
+
+## Bandwidth
+
+The other measurement is **bandwidth**: the amount of data that can be sent over a network in a given amount of time. Bandwidth is measured as a **bitrate**: the number of bits that can be transmitted per second. Common units are megabits per second (Mbps) and gigabits per second (Gbps). Every network device has a maximum bitrate. Sometimes bandwidth is limited by hardware (e.g., a network card or a cable that only supports a certain bitrate), and sometimes it is limited by software (e.g., an ISP that limits speeds according to your plan).
+
+In the United States, the median home broadband download speed is now around 300 Mbps, and fiber connections of 1 Gbps or more are increasingly common.[^ookla] Speeds vary widely, however, by provider, by the type of connection (fiber, cable, satellite, cellular), and by location.
+
+How long would it take to download a 60-second video that is 50 megabytes (MB)? Notice that file sizes are measured in **bytes** (B), but network speeds are measured in **bits** (b), and one byte is eight bits. Network speeds also use decimal prefixes, so one megabit is exactly 1,000,000 bits.
+
+$$50 \text{ MB} \times 8 = 400 \text{ Mb}$$
+
+|Connection Speed  |Time to Download 400 Mb    |
+|:---  |:--------- |
+| 25 Mbps (slow) | 400 ÷ 25 = 16 seconds |
+| 300 Mbps (typical U.S. home) | 400 ÷ 300 ≈ 1.3 seconds |
+| 1 Gbps = 1,000 Mbps (fiber) | 400 ÷ 1,000 = 0.4 seconds |
+
+In practice, it takes a little longer, because of latency, handshakes, lost packets, and other traffic sharing the connection.
+
+::: {.callout-tip}
+Bandwidth and latency are different things. Think of a highway: bandwidth is how many lanes it has, and latency is how long it takes to drive from one end to the other. Adding lanes lets more cars through at once, but it doesn't make the trip shorter.
+:::
+
+## Summary
+
+The following table summarizes the key terms discussed above:
+
+|Term  |Meaning    |
+|:---  |:--------- |
+| TCP handshake | SYN, SYN-ACK, ACK: the three steps that open a TCP connection |
+| TLS handshake | Proves the server's identity and sets up encryption for HTTPS |
+| HTTP request / status code | What the browser asks for (e.g., `GET /`) / the server's result (e.g., `200 OK`, `404 Not Found`) |
+| Acknowledgment / Retransmission | Confirms that data arrived / resends data that was lost |
+| Latency | The time it takes for a message to travel across the network |
+| Bandwidth | How much data can be sent per second, measured in bits per second |
+
+
+## Knowledge Check
+
+**1.** What are the three steps of the TCP handshake, in order?
+
+- A) ACK, SYN, SYN-ACK
+- B) SYN, SYN-ACK, ACK
+- C) GET, 200 OK, ACK
+- D) SYN, ACK, FIN
+
+::: {.callout-note collapse="true" title="Answer"}
+**B) SYN, SYN-ACK, ACK.** The client asks to connect, the server agrees and acknowledges, and the client acknowledges the server.
+:::
+
+---
+
+**2.** What happens during the TLS handshake for an HTTPS connection?
+
+- A) The browser looks up the server's IP address
+- B) The server proves its identity with a certificate, and the two sides agree on encryption keys
+- C) The browser downloads all of the page's images
+- D) The router assigns the browser a private IP address
+
+::: {.callout-note collapse="true" title="Answer"}
+**B) The server proves its identity with a certificate, and the two sides agree on encryption keys.** After that, everything sent over the connection is encrypted.
+:::
+
+---
+
+**3.** A server sends 1,000 packets, and one is lost. What does TCP do?
+
+- A) The whole message is discarded, and the user must reload the page
+- B) The sender notices the missing acknowledgment and retransmits only the missing data
+- C) The receiver ignores the missing packet
+- D) A new TCP handshake is required before anything else can happen
+
+::: {.callout-note collapse="true" title="Answer"}
+**B) The sender notices the missing acknowledgment and retransmits only the missing data.** Sequence numbers identify exactly which data is missing.
+:::
+
+---
+
+**4.** Your connection's download speed is 200 Mbps. About how long does it take to download a 100 MB file, ignoring delays?
+
+- A) 0.5 seconds
+- B) 2 seconds
+- C) 4 seconds
+- D) 8 seconds
+
+::: {.callout-note collapse="true" title="Answer"}
+**C) 4 seconds.** 100 MB × 8 = 800 Mb, and 800 Mb ÷ 200 Mbps = 4 seconds.
+:::
+
+---
+
+**5.** Which statement best describes the difference between latency and bandwidth?
+
+- A) They are two names for the same thing
+- B) Latency is how long a message takes to travel; bandwidth is how much data can be sent per second
+- C) Latency is measured in bits per second; bandwidth is measured in milliseconds
+- D) Latency only affects wireless links
+
+::: {.callout-note collapse="true" title="Answer"}
+**B) Latency is how long a message takes to travel; bandwidth is how much data can be sent per second.** A connection can have high bandwidth and still have high latency.
+:::
+
+[^ookla]: Ookla, [*United States Speedtest Connectivity Report, 1H 2026*](https://www.ookla.com/research/reports/united-states-speedtest-connectivity-report-h1-2026), and Ookla's Q1 2026 Wi-Fi 7 analysis, which reported a median fixed download speed of about 316 Mbps across all U.S. providers.

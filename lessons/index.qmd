@@ -19,3 +19,5 @@ title: "Lessons"
 7. [Beam - Artificial Intelligence](07 Beam - Artificial Intelligence/index.qmd)
 
 8. [Beam - Git for Beginners](08 Beam - Git/index.qmd)
+
+9. [Beam - Computer Networks](09 Beam - Computer Networks/index.qmd)

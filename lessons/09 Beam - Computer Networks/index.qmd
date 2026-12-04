@@ -1,0 +1,23 @@
+---
+title: "Beam - Computer Networks"
+---
+
+Every time you open a Web page, send a message, or stream a video, your device exchanges thousands of small messages with machines that may be on the other side of the world. In this beam, you will learn how that works: what the Internet actually is, how messages are broken into packets and routed across a network, how machines are addressed, how a name like amazon.com becomes an address, and what happens in the fraction of a second it takes to load a Web page.
+
+Work through the lessons in order. The activity at the end has you use real networking tools on your own computer to watch each of these ideas in action.
+
+## Contents
+
+1. [The Internet and Cyberspace](01 The Internet and Cyberspace.qmd)
+
+2. [Packets and Routing](02 Packets and Routing.qmd)
+
+3. [IP Addresses](03 IP Addresses.qmd)
+
+4. [The Domain Name System](04 The Domain Name System.qmd)
+
+5. [Loading a Web Page](05 Loading a Web Page.qmd)
+
+6. [Activity - Exploring Your Network](06 Activity - Exploring Your Network.qmd)
+
+7. [Wrapping Up Computer Networks](07 Wrapping Up Computer Networks.qmd)

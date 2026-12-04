@@ -1,0 +1,154 @@
+---
+title: The Domain Name System
+---
+
+Every machine on the Internet has an IP address, but people don't think in IP addresses. Nobody types a string of numbers to go shopping; they type amazon.com. In this lesson, we will cover the **Domain Name System** (DNS), the service that turns names into addresses, and follow one lookup from start to finish.
+
+## Names and Addresses
+
+Suppose that you want to buy one of the latest computers the size of a credit card (e.g., a Raspberry Pi). To make life easier, you decide to search on Amazon. Typically, you just type amazon.com into your browser's address bar, and it works…magically.
+
+Remembering the **domain name** amazon.com is easy. But where exactly is Amazon? We know that every node on the Internet has an IP address. Do you know Amazon's IP address? It actually has many of them. Do you know even one? Odds are that you don't. So how does your browser reach Amazon if you never told it an IP address?
+
+The answer is the **Domain Name System** (DNS). The DNS's job is to convert domain names into IP addresses. Formally, it **resolves** a domain name (like amazon.com) to an IP address (like `203.0.113.10`).[^example-ip]
+
+## The DNS Hierarchy
+
+The DNS is hierarchical: it is organized like an upside-down tree, and no single server holds all of the answers.
+
+![The DNS hierarchy: the root, top-level domains, and authoritative servers](images/dns-hierarchy.png){width="80%" fig-align="center"}
+
+- At the top are the **root servers**. They don't know the address of amazon.com, but they know which servers are responsible for each top-level domain.
+- Next are the **top-level domain** (TLD) servers. Each TLD covers an entire class of names: there is a TLD for all `.com` names, another for all `.org` names, and so on. Today, there are more than 1,400 TLDs, including country codes (e.g., `.us`, `.uk`, `.jp`) and newer ones (e.g., `.app`, `.dev`). The `.com` TLD servers don't know amazon.com's address either, but they know which servers are responsible for amazon.com.
+- At the bottom are the **authoritative** name servers for each domain. Amazon's authoritative servers hold the official answer for amazon.com. Every domain must list at least two authoritative servers, so that if one goes down, the other can still answer. This is redundancy again!
+
+There are only 13 named root server identities (`a.root-servers.net` through `m.root-servers.net`), run by 12 independent organizations. However, each identity is actually many machines in many places sharing the same address, a technique called **anycast**. Together, the root server system has nearly 2,000 machines around the world.[^root]
+
+## Following a Lookup
+
+Here is what happens when you type amazon.com and press **Enter**.
+
+First, your computer checks whether it already knows the answer. Your browser and operating system both keep a **cache** of recent lookups in memory. If you visited amazon.com recently, the address is already there, and it is used right away.
+
+If not, your computer asks a **recursive resolver**. This is a DNS server whose job is to do the legwork of finding answers on behalf of its users. Usually, it belongs to your Internet service provider (ISP), your school, or a public DNS service (e.g., Cloudflare's `1.1.1.1` or Google's `8.8.8.8`). Because a resolver serves many people, there is a good chance that someone else recently asked for amazon.com, and the answer is already in its cache.
+
+If the resolver doesn't have the answer, it works its way down the hierarchy, one question at a time:
+
+```{mermaid}
+sequenceDiagram
+    participant C as Your computer
+    participant R as Recursive resolver
+    participant Root as Root server
+    participant TLD as .com TLD server
+    participant A as amazon.com authoritative server
+    C->>R: What is the address of amazon.com?
+    R->>Root: amazon.com?
+    Root-->>R: I don't know. Ask the .com servers.
+    R->>TLD: amazon.com?
+    TLD-->>R: I don't know. Ask amazon.com's servers.
+    R->>A: amazon.com?
+    A-->>R: 203.0.113.10 (keep it for 60 seconds)
+    R-->>C: 203.0.113.10
+```
+
+1. The resolver asks a **root server**, which refers it to the `.com` TLD servers.
+2. The resolver asks a **`.com` TLD server**, which refers it to amazon.com's authoritative servers.
+3. The resolver asks one of **amazon.com's authoritative servers**, which replies with the IP address.
+4. The resolver sends the answer back to your computer.
+
+Notice that your computer asks only one question; the resolver does all of the work. Root and TLD servers only ever give referrals. They never look up the final answer themselves.
+
+## Caching
+
+Each answer comes with a **time to live** (TTL), set by the domain's owner. The TTL says how long the answer may be kept in a cache before it must be looked up again. Both the resolver and your computer cache the answer, and they also cache the referrals they received along the way. So the next time anyone using that resolver asks for amazon.com, or even for another `.com` name, much of the work is already done.
+
+TTLs range from a few seconds to a few days. Large sites often use short TTLs, sometimes just a minute or so, so that they can quickly shift traffic between data centers. Caching is the reason the DNS can handle the enormous number of lookups the Internet makes every second: most lookups are answered from a cache and never reach the root servers at all.
+
+Once your browser finally has amazon.com's IP address, it can request the Amazon Web page, and the search for a credit card-sized computer can actually begin!
+
+::: {.callout-note title="Did you know?"}
+Traditionally, DNS questions and answers are sent unencrypted, so anyone along the path can see which sites you look up. Newer protocols, such as **DNS over HTTPS** (DoH), encrypt these lookups, and most modern browsers can use them.
+:::
+
+## Summary
+
+The following table summarizes the parts of the DNS discussed above:
+
+|Part  |Role    |
+|:---  |:--------- |
+| Cache (browser and operating system) | Remembers recent answers on your computer |
+| Recursive resolver | Finds answers on behalf of its users and caches them |
+| Root servers | Refer resolvers to the correct TLD servers |
+| TLD servers | Refer resolvers to a domain's authoritative servers |
+| Authoritative servers | Hold the official answers for a domain |
+| Time to live (TTL) | How long an answer may be cached |
+
+
+## Knowledge Check
+
+**1.** What is the main job of the DNS?
+
+- A) To route packets between networks
+- B) To resolve domain names into IP addresses
+- C) To encrypt Web pages
+- D) To assign private addresses to devices in a home
+
+::: {.callout-note collapse="true" title="Answer"}
+**B) To resolve domain names into IP addresses.** This lets people use names like amazon.com instead of numeric addresses.
+:::
+
+---
+
+**2.** In a typical lookup, which server does most of the work of walking through the DNS hierarchy?
+
+- A) Your Web browser
+- B) The root server
+- C) The recursive resolver
+- D) The Web server
+
+::: {.callout-note collapse="true" title="Answer"}
+**C) The recursive resolver.** Your computer asks it one question, and the resolver asks the root, TLD, and authoritative servers in turn.
+:::
+
+---
+
+**3.** Which server holds the official answer for the IP address of amazon.com?
+
+- A) A root server
+- B) A `.com` TLD server
+- C) One of amazon.com's authoritative servers
+- D) Your Wi-Fi router
+
+::: {.callout-note collapse="true" title="Answer"}
+**C) One of amazon.com's authoritative servers.** Root and TLD servers only refer the resolver to the next server down.
+:::
+
+---
+
+**4.** What does a DNS answer's time to live (TTL) control?
+
+- A) How long the answer may be cached before it must be looked up again
+- B) How long a Web page takes to load
+- C) How many routers a packet may pass through
+- D) How long a domain name is registered for
+
+::: {.callout-note collapse="true" title="Answer"}
+**A) How long the answer may be cached before it must be looked up again.** The domain's owner sets it.
+:::
+
+---
+
+**5.** Why must every domain have at least two authoritative name servers?
+
+- A) One for IPv4 and one for IPv6
+- B) For redundancy: if one goes down, the other can still answer
+- C) One for sending email and one for receiving it
+- D) Because the root servers require exactly two
+
+::: {.callout-note collapse="true" title="Answer"}
+**B) For redundancy: if one goes down, the other can still answer.** Redundancy appears throughout the design of the Internet.
+:::
+
+[^example-ip]: `203.0.113.10` is an address reserved for use in examples. You will look up Amazon's real addresses in the activity at the end of this beam.
+
+[^root]: The current count is shown on [root-servers.org](https://root-servers.org).
